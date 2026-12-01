@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>fale libras.</title>
+<meta name="description" content="Fale em português e veja como se diz em Libras. Experimental: não substitui intérprete.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="fale libras.">
+<meta property="og:description" content="É só falar. Eu mostro como se diz em Libras.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23E8B48E'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/falelibras/app.css?v=__V__">
+</head>
+<body data-state="idle">
+<a class="skip" href="#mic">Pular para o microfone</a>
+<header class="top">
+  <button id="about" class="brand" type="button" aria-haspopup="dialog" aria-controls="sheet">fale libras<span>.</span></button>
+  <div class="tone">
+    <button id="toneBtn" type="button" aria-label="Tom de pele: Média clara" aria-expanded="false" aria-controls="tonePop"></button>
+    <div id="tonePop" role="radiogroup" aria-label="Tom de pele" data-open="false"></div>
+  </div>
+</header>
+
+<main class="app">
+<div class="stage-wrap">
+  <div id="stage" class="stage"></div>
+</div>
+
+<section class="caption" aria-label="Legenda">
+  <p id="heard" class="heard"></p>
+  <div id="empty" class="empty">
+    <h1>É só falar.</h1>
+    <p>Eu mostro como se diz em Libras.</p>
+  </div>
+  <p id="gloss" class="gloss" aria-hidden="true"></p>
+  <p id="note" class="note"></p>
+  <div id="examples" class="examples" role="group" aria-label="Experimente">
+    <button type="button" data-say="oi">oi</button>
+    <button type="button" data-say="obrigado">obrigado</button>
+    <button type="button" data-say="eu gosto de você">eu gosto de você</button>
+    <button type="button" data-say="tchau">tchau</button>
+  </div>
+</section>
+<p id="live" class="sr-only" aria-live="polite"></p>
+
+<form id="typeForm" class="type" hidden>
+  <label for="typeInput" class="sr-only">O que você quer dizer</label>
+  <input id="typeInput" name="frase" autocomplete="off" autocapitalize="sentences" enterkeyhint="go" maxlength="140" placeholder="Digite uma frase">
+  <button type="submit">Mostrar</button>
+</form>
+
+<div class="controls">
+  <button id="kbd" class="side" type="button" aria-label="Digitar em vez de falar" aria-expanded="false" aria-controls="typeForm">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="3.5"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M8 14h8"/></svg>
+  </button>
+  <button id="mic" type="button" aria-label="Falar" aria-pressed="false">
+    <svg class="i-mic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+    <span class="i-stop" aria-hidden="true"></span>
+  </button>
+  <button id="replay" class="side" type="button" aria-label="Repetir" hidden>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>
+  </button>
+</div>
+<p id="micLabel" class="mic-label">Toque e fale</p>
+</main>
+<footer class="foot">Experimental · não substitui intérprete de Libras</footer>
+
+<dialog id="sheet" class="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet-body">
+    <button class="close" type="button" aria-label="Fechar">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12"/></svg>
+    </button>
+    <h2 id="sheetTitle">fale libras<span>.</span></h2>
+    <p class="lead">Você fala em português, e as mãos mostram como se diz em Libras.</p>
+
+    <div class="group" role="group" aria-labelledby="speedLabel">
+      <span id="speedLabel" class="row-label">Velocidade</span>
+      <div class="seg" id="speed">
+        <button type="button" data-speed="0.5" aria-pressed="false">0,5×</button>
+        <button type="button" data-speed="1" aria-pressed="true">1×</button>
+        <button type="button" data-speed="1.5" aria-pressed="false">1,5×</button>
+      </div>
+    </div>
+    <label class="group switch">
+      <span class="row-label">Espelhar as mãos<small>Para quem sinaliza com a mão esquerda.</small></span>
+      <input id="mirror" type="checkbox" role="switch">
+      <span class="knob" aria-hidden="true"></span>
+    </label>
+
+    <h3>Como funciona</h3>
+    <p>Libras tem gramática própria. Aqui eu tiro artigos e preposições, passo os verbos para o infinitivo e soletro o que ainda não sei sinalizar. É um começo, não uma tradução completa.</p>
+    <h3>Privacidade</h3>
+    <p>Não tem login e eu não guardo áudio nem texto. O reconhecimento de voz é do seu navegador, que pode usar o serviço da Apple ou do Google.</p>
+    <h3>Ajude a revisar</h3>
+    <p>Todos os sinais aqui ainda precisam ser conferidos por pessoas surdas. Se você é surda, surdo ou intérprete, <a href="/falelibras/revisao">revise os sinais</a> e me mande o arquivo.</p>
+    <h3>Créditos</h3>
+    <p>Inspirado no trabalho do <a href="https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/vlibras" target="_blank" rel="noopener">VLibras</a>, a suíte pública de tradução para Libras do governo federal. Um projeto de <a href="/">Marcos Amirati</a>.</p>
+  </div>
+</dialog>
+
+<script src="/falelibras/app.js?v=__V__" defer></script>
+</body>
+</html>
