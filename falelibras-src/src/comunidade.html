@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comunidade · fale libras.</title>
+<meta name="description" content="Ensine um sinal de Libras e confirme os sinais que outras pessoas ensinaram.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23E8B48E'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/falelibras/app.css?v=__V__">
+<link rel="stylesheet" href="/falelibras/comunidade/app.css?v=__V__">
+</head>
+<body class="com">
+<header class="top">
+  <a class="brand" href="/falelibras">fale libras<span>.</span></a>
+  <button id="teachTop" class="pill" type="button">Ensinar um sinal</button>
+</header>
+
+<main>
+  <div class="com-intro">
+    <h1>Sinais da comunidade</h1>
+    <p>Aqui as pessoas ensinam os sinais que eu ainda soletro. Cada voto de quem conhece Libras deixa a tradução mais confiável.</p>
+  </div>
+
+  <section class="hungry" aria-labelledby="hungryTitle">
+    <h2 id="hungryTitle">Ainda soletro estas. Me ensina?</h2>
+    <div id="hungry" class="chips"></div>
+  </section>
+
+  <div class="com-stage-wrap" id="stageWrap">
+    <div id="stage" class="stage"></div>
+    <p id="stageCap" class="stage-cap" aria-live="polite"></p>
+  </div>
+
+  <div class="com-tools">
+    <label class="sr-only" for="search">Procurar palavra</label>
+    <input id="search" type="search" placeholder="Procurar palavra" autocomplete="off" enterkeyhint="search">
+  </div>
+  <p id="status" class="com-status" role="status"></p>
+  <ol id="list" class="list"></ol>
+</main>
+<footer class="foot">Experimental · não substitui intérprete de Libras</footer>
+
+<!-- quem é você (uma vez, antes do primeiro voto ou sugestão) -->
+<dialog id="who" class="sheet small" aria-labelledby="whoTitle">
+  <form method="dialog" class="sheet-body">
+    <h2 id="whoTitle">Como você conhece Libras?</h2>
+    <p class="lead">Isso dá peso ao seu voto. Ninguém confere: confio em você.</p>
+    <div class="opts" id="whoOpts">
+      <button value="surda" type="submit">Sou surda ou surdo</button>
+      <button value="interprete" type="submit">Sou intérprete</button>
+      <button value="estudante" type="submit">Estudo Libras</button>
+      <button value="ouvinte" type="submit">Sou ouvinte e conheço alguns sinais</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ensinar: a entrevista com o aprendiz -->
+<dialog id="teach" class="sheet tall" aria-labelledby="teachTitle">
+  <div class="sheet-body teach">
+    <button class="close" type="button" aria-label="Fechar">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12"/></svg>
+    </button>
+    <h2 id="teachTitle">Me ensina um sinal</h2>
+
+    <form id="wordForm" class="word-form">
+      <label for="word" class="row-label">Qual palavra?</label>
+      <div class="row">
+        <input id="word" maxlength="40" autocomplete="off" autocapitalize="none" enterkeyhint="go" placeholder="ex.: saudade">
+        <button type="submit">Começar</button>
+      </div>
+      <p class="hint">Vou fazer perguntas chatas sobre a mão, o lugar, o movimento, o rosto e de onde vem o sinal. Soletrar não vale.</p>
+    </form>
+
+    <div id="chat" class="chat" hidden>
+      <ol id="msgs" class="msgs" aria-live="polite"></ol>
+      <div id="preview" class="preview" hidden>
+        <div class="pstage"><div id="pstage" class="stage"></div></div>
+        <dl id="pficha" class="ficha"></dl>
+        <div class="publish">
+          <label class="sr-only" for="autor">Seu nome (opcional)</label>
+          <input id="autor" maxlength="40" autocomplete="nickname" placeholder="Seu nome ou apelido (opcional)">
+          <button id="publish" type="button">Publicar sugestão</button>
+          <p class="hint">Vai aparecer para todo mundo, com o meu parecer, para a comunidade concordar ou discordar. Não guardo nada além disso.</p>
+        </div>
+      </div>
+      <form id="replyForm" class="reply">
+        <label class="sr-only" for="reply">Sua resposta</label>
+        <textarea id="reply" rows="1" maxlength="600" placeholder="Responda aqui" enterkeyhint="send"></textarea>
+        <button type="submit" aria-label="Enviar"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15V3M4 8l5-5 5 5"/></svg></button>
+      </form>
+    </div>
+  </div>
+</dialog>
+
+<script src="/falelibras/comunidade/app.js?v=__V__" defer></script>
+</body>
+</html>

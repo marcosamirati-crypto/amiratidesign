@@ -10,7 +10,9 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const safeGet = (k) => { try { return localStorage.getItem('falelibras:' + k); } catch { return null; } };
 const safeSet = (k, v) => { try { localStorage.setItem('falelibras:' + k, v); } catch { /* modo privado */ } };
 
-const index = buildIndex(dict);
+let index = buildIndex(dict);
+// sinais ensinados e confirmados pela comunidade (/falelibras/comunidade); sem rede, segue o dicionário
+const comunidadePronta = fetch('/api/falelibras/sugestoes?usaveis=1').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.ok) index = buildIndex(dict, j.sinais); }).catch(() => {});
 const ui = {
   body: document.body, stage: $('stage'), heard: $('heard'), gloss: $('gloss'), note: $('note'), live: $('live'),
   mic: $('mic'), micLabel: $('micLabel'), kbd: $('kbd'), replay: $('replay'), form: $('typeForm'), input: $('typeInput'),
@@ -95,12 +97,24 @@ function renderGloss(words, wi = -1, li = -1) {
 function noteFor(w) {
   if (!w) return '';
   if (w.kind === 'spell') return 'soletrando';
-  return [w.local, w.expressao].filter(Boolean).join(' · ');
+  const com = w.comunidade ? (w.comunidade === 'conferida' ? 'sinal conferido pela comunidade' : 'sinal sugerido pela comunidade') : '';
+  return [w.local, w.expressao, com].filter(Boolean).join(' · ');
+}
+// o aprendiz é faminto: depois de soletrar, pede para alguém ensinar o sinal
+function askToTeach(g) {
+  const w = g.words.find((x) => x.kind === 'spell' && x.palavra);
+  ui.note.replaceChildren();
+  if (!w) return;
+  const a = document.createElement('a');
+  a.href = '/falelibras/comunidade?ensinar=' + encodeURIComponent(w.palavra);
+  a.textContent = `Me ensina o sinal de ${w.gloss.replace(/-/g, ' ')}?`;
+  ui.note.append(a);
 }
 
 let last = null; // última glosa, para "repetir"
 let runId = 0;
 async function show(text, { fromVoice = false } = {}) {
+  await Promise.race([comunidadePronta, new Promise((r) => setTimeout(r, 1200))]); // espera os sinais da comunidade, sem travar
   const g = toGloss(text, dict, index);
   if (!g.words.length) { ui.micLabel.textContent = 'Não entendi. Tente outra frase.'; return; }
   const id = ++runId;
@@ -126,7 +140,7 @@ async function show(text, { fromVoice = false } = {}) {
   });
   if (!ok || id !== runId) return;
   setState('done');
-  ui.note.textContent = '';
+  askToTeach(g);
   ui.replay.hidden = false;
   ui.micLabel.textContent = 'Toque e fale';
   setCanvasLabel('Duas mãos em repouso. Toque em repetir para ver de novo.');

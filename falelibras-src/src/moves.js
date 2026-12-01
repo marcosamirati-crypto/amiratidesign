@@ -20,5 +20,14 @@ export const MOVES = {
   wag: (t) => ({ rz: 0.3 * Math.sin(t * Math.PI * 4) * Math.min(1, t * 5) }), // NÃO: indicador balança
   point: (t) => ({ z: 0.25 * Math.sin(Math.min(1, t * 1.6) * Math.PI) }), // aponta com um toque
   thanks: (t) => { const u = ease(Math.min(1, t * 1.25)); return { y: 0.7 - 0.95 * u, z: 0.9 * u, rx: 0.55 * u }; }, // OBRIGADO: da testa para frente
+  // movimentos genéricos (usados pelos sinais ensinados pela comunidade)
+  circle: (t) => ({ x: 0.32 * Math.sin(t * Math.PI * 2), y: 0.32 * (Math.cos(t * Math.PI * 2) - 1) }),
+  up: (t) => ({ y: -0.35 + 0.8 * ease(t) }),
+  downward: (t) => ({ y: 0.45 - 0.8 * ease(t) }),
+  forward: (t) => ({ z: 0.9 * ease(t), rx: 0.25 * ease(t) }),
+  back: (t) => ({ z: 0.8 * (1 - ease(t)), rx: 0.25 * (1 - ease(t)) }),
+  tap: (t) => ({ z: 0.22 * Math.abs(Math.sin(t * Math.PI * 2)) }),
+  twist: (t) => ({ ry: 1.1 * Math.sin(t * Math.PI) }),
+  sideways: (t) => ({ x: -0.45 + 0.9 * ease(t) }),
 };
 export const MOVE_NAMES = Object.keys(MOVES);
