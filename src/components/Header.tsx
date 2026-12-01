@@ -2,11 +2,12 @@ import Link from "next/link";
 
 const nav = [
   { href: "/#trabalhos", label: "Trabalhos" },
+  { href: "/fotografia", label: "Fotografia" },
   { href: "/#sobre", label: "Sobre" },
   { href: "/#contato", label: "Contato" },
 ];
 
-/** Três âncoras, em uma pílula de branco translúcido, fixa no topo. */
+/** Âncoras da página e o portfólio de fotografia, em uma pílula de branco translúcido, fixa no topo. */
 export default function Header() {
   return (
     <header data-no-glow className="nav-pill-wrap">

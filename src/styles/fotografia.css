@@ -1,0 +1,434 @@
+/* ───────── /fotografia ─────────
+   O mesmo desenho do portfólio (fonte única, títulos pesados e apertados, texto leve), invertido para o branco.
+   Branco puro de fundo, cinza chapado nas lâminas de retrato, preto só no texto. Quem tem cor são as fotos. */
+
+html:has(.fg-page),
+html:has(.fg-page) body {
+  background: #fff;
+  color-scheme: light;
+}
+
+.fg-page {
+  --fg-bg: #ffffff;
+  --fg-tone: #f1f1f1;
+  --fg-ink: #0b0b0b;
+  --fg-muted: #8b8b8b;
+  --fg-line: #e4e4e4;
+  --fg-stamp: #f4ff3c; /* o amarelo do carimbo da câmera */
+  --fg-gap: clamp(0.75rem, 1.6vw, 1.75rem);
+  --fg-pad: clamp(1rem, 4vw, 4rem);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  background: var(--fg-bg);
+  color: var(--fg-ink);
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+}
+
+.fg-page ::selection {
+  background: var(--fg-ink);
+  color: #fff;
+}
+.fg-page :focus-visible {
+  outline: 2px solid var(--fg-ink);
+  outline-offset: 3px;
+}
+
+/* ───────── Barra ───────── */
+.fg-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem var(--fg-pad);
+  background: rgb(255 255 255 / 0.86);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+}
+.fg-voltar,
+.fg-toggle {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--fg-ink);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+}
+.fg-voltar span {
+  transition: transform 0.4s var(--ease);
+}
+.fg-voltar:hover span {
+  transform: translateX(-4px);
+}
+.fg-toggle {
+  background: none;
+  border: 1px solid var(--fg-line);
+  border-radius: 999px;
+  padding: 0 1rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.fg-toggle:hover {
+  border-color: var(--fg-ink);
+}
+.fg-toggle-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--fg-line);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+  transition: background-color 0.25s;
+}
+.fg-toggle[aria-pressed="true"] .fg-toggle-dot {
+  background: var(--fg-stamp);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.25);
+}
+
+/* ───────── Abertura ───────── */
+.fg-intro {
+  padding: clamp(4rem, 14vh, 10rem) var(--fg-pad) clamp(3rem, 9vh, 7rem);
+  display: grid;
+  gap: 2rem;
+  align-items: end;
+}
+@media (min-width: 900px) {
+  .fg-intro {
+    grid-template-columns: 1fr minmax(18rem, 26rem);
+  }
+}
+.fg-titulo {
+  font-size: clamp(3.6rem, 15.5vw, 15rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.86;
+  margin: 0;
+}
+.fg-intro-side {
+  display: grid;
+  gap: 1.25rem;
+  padding-bottom: 0.6em;
+}
+.fg-linha {
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  font-weight: 300;
+  line-height: 1.4;
+  margin: 0;
+  max-width: 30ch;
+}
+.fg-meta {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  margin: 0;
+}
+
+/* ───────── Lâminas ───────── */
+.fg-laminas {
+  display: grid;
+  gap: clamp(4rem, 12vh, 10rem);
+  padding-bottom: clamp(5rem, 14vh, 11rem);
+}
+.fg-lamina {
+  padding-inline: var(--fg-pad);
+}
+.fg-full {
+  padding-inline: 0;
+}
+.fg-full .fg-legenda {
+  padding-inline: var(--fg-pad);
+}
+.fg-wide {
+  padding-inline: clamp(1rem, 7vw, 9rem);
+}
+.fg-pair,
+.fg-trio {
+  display: grid;
+  gap: var(--fg-gap);
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .fg-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fg-trio {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .fg-offset {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .fg-offset-right .fg-quadro {
+    grid-column: 5 / -1;
+  }
+  .fg-offset-left .fg-quadro {
+    grid-column: 1 / 9;
+  }
+}
+/* lâmina em cinza chapado: os retratos ficam "num passe-partout" */
+.fg-tone {
+  background: var(--fg-tone);
+  padding-block: clamp(2.5rem, 9vw, 8rem);
+  padding-inline: clamp(1.5rem, 12vw, 14rem);
+  gap: clamp(1.5rem, 5vw, 6rem);
+}
+@media (min-width: 768px) {
+  .fg-tone.fg-pair .fg-quadro:nth-child(2) {
+    margin-top: 18%;
+  }
+}
+
+/* ───────── Quadro (uma foto) ───────── */
+.fg-quadro {
+  margin: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+.fg-abrir {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.fg-img-wrap {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.fg-img-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.015);
+  transition: opacity 0.9s var(--ease), transform 1.4s var(--ease);
+}
+.fg-img-wrap img.is-ok {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) {
+  .fg-abrir:hover .fg-img-wrap img.is-ok {
+    transform: scale(1.012);
+  }
+}
+.fg-legenda {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--fg-ink);
+}
+.fg-legenda-d {
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* O carimbo: escondido por padrão, volta quando o botão "Data" está ligado. Mesmo lugar e cor da câmera. */
+.fg-carimbo {
+  position: absolute;
+  right: 16.4%;
+  bottom: 4.6%;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  font-weight: 700;
+  font-size: clamp(6px, 1.62cqw, 36px);
+  letter-spacing: 0.02em;
+  white-space: pre;
+  color: var(--fg-stamp);
+  text-shadow: 0 0 1px rgb(60 60 0 / 0.55), 0 0 0.35em rgb(244 255 60 / 0.25);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 0.35s ease, transform 0.35s var(--ease);
+}
+.fg-img-wrap[style*="3840 / 2160"] .fg-carimbo,
+.fg-img-wrap[style*="3840 / 1954"] .fg-carimbo {
+  font-size: clamp(6px, 1.62cqw, 36px);
+}
+/* retratos: o carimbo é proporcionalmente maior na largura estreita */
+.fg-img-wrap[style*="/ 3840"] .fg-carimbo,
+.fg-img-wrap[style*="/ 3836"] .fg-carimbo {
+  font-size: clamp(6px, 2.9cqw, 36px);
+  right: 6%;
+  bottom: 3%;
+}
+.fg-com-data .fg-carimbo {
+  opacity: 1;
+  transform: none;
+}
+
+/* ───────── Índice ───────── */
+.fg-indice {
+  border-top: 1px solid var(--fg-line);
+  padding: clamp(3rem, 9vh, 7rem) var(--fg-pad);
+}
+.fg-indice-titulo {
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  margin: 0 0 clamp(2rem, 5vh, 4rem);
+}
+.fg-indice-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 2rem var(--fg-gap);
+}
+.fg-indice-item {
+  width: 100%;
+  display: grid;
+  gap: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--fg-ink);
+  cursor: zoom-in;
+}
+.fg-indice-item img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(1);
+  transition: filter 0.5s var(--ease);
+  margin-bottom: 0.35rem;
+}
+.fg-indice-item:hover img,
+.fg-indice-item:focus-visible img {
+  filter: none;
+}
+.fg-indice-n {
+  font-size: 0.72rem;
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+  order: -1;
+}
+.fg-indice-t {
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.fg-indice-d {
+  font-size: 0.78rem;
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ───────── Rodapé ───────── */
+.fg-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem var(--fg-pad) 2.5rem;
+  border-top: 1px solid var(--fg-line);
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+}
+.fg-rodape p {
+  margin: 0;
+}
+.fg-rodape-link {
+  color: var(--fg-ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+.fg-rodape-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ───────── Visor (tela cheia) ───────── */
+.fg-visor {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #fff;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  outline: none;
+  animation: fg-in 0.35s var(--ease);
+}
+@keyframes fg-in {
+  from {
+    opacity: 0;
+  }
+}
+.fg-visor-topo,
+.fg-visor-base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem var(--fg-pad);
+  font-size: 0.9rem;
+}
+.fg-visor-n {
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+.fg-visor-fechar,
+.fg-seta {
+  background: none;
+  border: 0;
+  color: var(--fg-ink);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+}
+.fg-seta {
+  font-size: 1.4rem;
+}
+.fg-visor-palco {
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 var(--fg-pad);
+}
+.fg-visor-img {
+  position: relative;
+  display: block;
+  width: min(100%, calc((100dvh - 8.5rem) * var(--r)));
+  container-type: inline-size;
+  animation: fg-in 0.5s var(--ease);
+}
+.fg-visor-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.fg-visor-legenda {
+  margin: 0;
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-page *,
+  .fg-visor,
+  .fg-visor * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .fg-img-wrap img {
+    transform: none !important;
+  }
+}
