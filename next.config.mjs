@@ -8,6 +8,7 @@ const config = {
   // App de teste do IPES (página única em public/ipes). Fica em /ipes e fora do Google.
   // Achado (proposta de rebranding do Mercado Mais Barato, página única em public/achado). Fica em /achado e fora do Google.
   // Survival or Dice, o RPG do Zito (app estático em public/zito + rotas /api/zito). Fica em /zito e fora do Google.
+  // Fale Libras (app estático em public/falelibras, gerado por falelibras-src/). Fica em /falelibras e fora do Google.
   async rewrites() {
     return [
       { source: "/osipova", destination: "/osipova/index.html" },
@@ -16,6 +17,8 @@ const config = {
       { source: "/ipes", destination: "/ipes/index.html" },
       { source: "/achado", destination: "/achado/index.html" },
       { source: "/zito", destination: "/zito/index.html" },
+      { source: "/falelibras", destination: "/falelibras/index.html" },
+      { source: "/falelibras/revisao", destination: "/falelibras/revisao/index.html" },
     ];
   },
   // Página da MotaSat: o endereço oficial é /motasat. O antigo e a grafia com "o" levam para ele.
@@ -35,6 +38,10 @@ const config = {
       { source: "/achado/:path*", headers: noindex },
       { source: "/zito", headers: noindex },
       { source: "/zito/:path*", headers: noindex },
+      { source: "/falelibras", headers: noindex },
+      { source: "/falelibras/:path*", headers: noindex },
+      // o microfone só pode ser pedido por esta página (e nunca por iframes de terceiros)
+      { source: "/falelibras", headers: [{ key: "Permissions-Policy", value: "microphone=(self)" }] },
     ];
   },
 };

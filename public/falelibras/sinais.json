@@ -1,0 +1,869 @@
+{
+  "versao": 1,
+  "aviso": "Aproximações feitas sem revisão de pessoas surdas. Nada aqui está validado. Entradas com \"pendente\": true ainda não têm forma e são soletradas. Revise em /falelibras/revisao.",
+  "formato": {
+    "passo": "{ shape, rx, ry, rz, move, ms }",
+    "shape": "configuração de mão (src/hand.js)",
+    "rx/ry/rz": "rotação extra do punho em radianos",
+    "move": "movimento (src/stage.js MOVES)",
+    "ms": "duração"
+  },
+  "letras": {
+    "A": {
+      "passos": [
+        {
+          "shape": "A"
+        }
+      ],
+      "validado": false
+    },
+    "B": {
+      "passos": [
+        {
+          "shape": "B"
+        }
+      ],
+      "validado": false
+    },
+    "C": {
+      "passos": [
+        {
+          "shape": "C",
+          "ry": -1
+        }
+      ],
+      "validado": false
+    },
+    "D": {
+      "passos": [
+        {
+          "shape": "D"
+        }
+      ],
+      "validado": false
+    },
+    "E": {
+      "passos": [
+        {
+          "shape": "E"
+        }
+      ],
+      "validado": false
+    },
+    "F": {
+      "passos": [
+        {
+          "shape": "F"
+        }
+      ],
+      "validado": false
+    },
+    "G": {
+      "passos": [
+        {
+          "shape": "G",
+          "move": "side"
+        }
+      ],
+      "validado": false,
+      "nota": "precisa de revisão"
+    },
+    "H": {
+      "passos": [
+        {
+          "shape": "U",
+          "move": "sideShake"
+        }
+      ],
+      "validado": false,
+      "nota": "precisa de revisão"
+    },
+    "I": {
+      "passos": [
+        {
+          "shape": "I"
+        }
+      ],
+      "validado": false
+    },
+    "J": {
+      "passos": [
+        {
+          "shape": "I",
+          "move": "j",
+          "ms": 760
+        }
+      ],
+      "validado": false
+    },
+    "K": {
+      "passos": [
+        {
+          "shape": "K",
+          "move": "hop"
+        }
+      ],
+      "validado": false,
+      "nota": "precisa de revisão"
+    },
+    "L": {
+      "passos": [
+        {
+          "shape": "L"
+        }
+      ],
+      "validado": false
+    },
+    "M": {
+      "passos": [
+        {
+          "shape": "M"
+        }
+      ],
+      "validado": false
+    },
+    "N": {
+      "passos": [
+        {
+          "shape": "N"
+        }
+      ],
+      "validado": false
+    },
+    "O": {
+      "passos": [
+        {
+          "shape": "O",
+          "ry": -1
+        }
+      ],
+      "validado": false
+    },
+    "P": {
+      "passos": [
+        {
+          "shape": "K",
+          "move": "down"
+        }
+      ],
+      "validado": false,
+      "nota": "precisa de revisão"
+    },
+    "Q": {
+      "passos": [
+        {
+          "shape": "G",
+          "move": "down"
+        }
+      ],
+      "validado": false,
+      "nota": "precisa de revisão"
+    },
+    "R": {
+      "passos": [
+        {
+          "shape": "R"
+        }
+      ],
+      "validado": false
+    },
+    "S": {
+      "passos": [
+        {
+          "shape": "S"
+        }
+      ],
+      "validado": false
+    },
+    "T": {
+      "passos": [
+        {
+          "shape": "T"
+        }
+      ],
+      "validado": false
+    },
+    "U": {
+      "passos": [
+        {
+          "shape": "U"
+        }
+      ],
+      "validado": false
+    },
+    "V": {
+      "passos": [
+        {
+          "shape": "V"
+        }
+      ],
+      "validado": false
+    },
+    "W": {
+      "passos": [
+        {
+          "shape": "W"
+        }
+      ],
+      "validado": false
+    },
+    "X": {
+      "passos": [
+        {
+          "shape": "X",
+          "move": "shake"
+        }
+      ],
+      "validado": false,
+      "nota": "precisa de revisão"
+    },
+    "Y": {
+      "passos": [
+        {
+          "shape": "Y"
+        }
+      ],
+      "validado": false
+    },
+    "Z": {
+      "passos": [
+        {
+          "shape": "1",
+          "move": "z",
+          "ms": 900
+        }
+      ],
+      "validado": false,
+      "nota": "precisa de revisão"
+    },
+    "Ç": {
+      "passos": [
+        {
+          "shape": "C",
+          "move": "cedilha",
+          "ms": 760
+        }
+      ],
+      "validado": false
+    }
+  },
+  "numeros": {
+    "0": {
+      "passos": [
+        {
+          "shape": "O",
+          "ry": -1,
+          "ms": 700
+        }
+      ],
+      "palavras": [
+        "zero"
+      ],
+      "validado": false,
+      "nota": "forma provável, revisar"
+    },
+    "1": {
+      "passos": [
+        {
+          "shape": "1",
+          "ms": 700
+        }
+      ],
+      "palavras": [
+        "um",
+        "uma"
+      ],
+      "validado": false,
+      "nota": "forma provável, revisar"
+    },
+    "2": {
+      "passos": [
+        {
+          "shape": "V",
+          "ms": 700
+        }
+      ],
+      "palavras": [
+        "dois",
+        "duas"
+      ],
+      "validado": false,
+      "nota": "forma provável, revisar"
+    },
+    "3": {
+      "passos": [
+        {
+          "shape": "W",
+          "ms": 700
+        }
+      ],
+      "palavras": [
+        "três",
+        "tres"
+      ],
+      "validado": false,
+      "nota": "forma provável, revisar"
+    },
+    "4": {
+      "passos": [
+        {
+          "shape": "4",
+          "ms": 700
+        }
+      ],
+      "palavras": [
+        "quatro"
+      ],
+      "validado": false,
+      "nota": "forma provável, revisar"
+    },
+    "5": {
+      "passos": null,
+      "palavras": [
+        "cinco"
+      ],
+      "validado": false,
+      "pendente": true,
+      "nota": "forma ainda não descrita: soletrado até a revisão"
+    },
+    "6": {
+      "passos": null,
+      "palavras": [
+        "seis"
+      ],
+      "validado": false,
+      "pendente": true,
+      "nota": "forma ainda não descrita: soletrado até a revisão"
+    },
+    "7": {
+      "passos": null,
+      "palavras": [
+        "sete"
+      ],
+      "validado": false,
+      "pendente": true,
+      "nota": "forma ainda não descrita: soletrado até a revisão"
+    },
+    "8": {
+      "passos": null,
+      "palavras": [
+        "oito"
+      ],
+      "validado": false,
+      "pendente": true,
+      "nota": "forma ainda não descrita: soletrado até a revisão"
+    },
+    "9": {
+      "passos": null,
+      "palavras": [
+        "nove"
+      ],
+      "validado": false,
+      "pendente": true,
+      "nota": "forma ainda não descrita: soletrado até a revisão"
+    }
+  },
+  "sinais": {
+    "OI": {
+      "palavras": [
+        "oi"
+      ],
+      "passos": [
+        {
+          "shape": "O",
+          "ry": -1,
+          "ms": 620
+        },
+        {
+          "shape": "I",
+          "move": "shake",
+          "ms": 760
+        }
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false
+    },
+    "TCHAU": {
+      "palavras": [
+        "tchau"
+      ],
+      "passos": [
+        {
+          "shape": "5",
+          "move": "wave",
+          "ms": 1300
+        }
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false
+    },
+    "SIM": {
+      "palavras": [
+        "sim"
+      ],
+      "passos": [
+        {
+          "shape": "S",
+          "move": "nod",
+          "ms": 1000
+        }
+      ],
+      "expressao": "acena com a cabeça",
+      "local": "",
+      "validado": false
+    },
+    "NÃO": {
+      "palavras": [
+        "não",
+        "nao"
+      ],
+      "passos": [
+        {
+          "shape": "1",
+          "move": "wag",
+          "ms": 1100
+        }
+      ],
+      "expressao": "balança a cabeça",
+      "local": "",
+      "validado": false
+    },
+    "VOCÊ": {
+      "palavras": [
+        "você",
+        "voce",
+        "vc",
+        "tu",
+        "te"
+      ],
+      "passos": [
+        {
+          "shape": "1",
+          "rx": 1.35,
+          "move": "point",
+          "ms": 800
+        }
+      ],
+      "expressao": "",
+      "local": "aponta para quem está na frente",
+      "validado": false
+    },
+    "EU": {
+      "palavras": [
+        "eu",
+        "me",
+        "mim"
+      ],
+      "passos": [
+        {
+          "shape": "1",
+          "rx": -1.25,
+          "move": "point",
+          "ms": 800
+        }
+      ],
+      "expressao": "",
+      "local": "aponta para o próprio peito",
+      "validado": false
+    },
+    "OBRIGADO": {
+      "palavras": [
+        "obrigado",
+        "obrigada",
+        "valeu"
+      ],
+      "passos": [
+        {
+          "shape": "B",
+          "rz": 0.15,
+          "move": "thanks",
+          "ms": 1100
+        }
+      ],
+      "expressao": "",
+      "local": "começa na testa",
+      "validado": false
+    },
+    "LEGAL": {
+      "palavras": [
+        "legal",
+        "joia",
+        "jóia",
+        "beleza"
+      ],
+      "passos": [
+        {
+          "shape": "joia",
+          "rz": 1.5,
+          "move": "hop",
+          "ms": 900
+        }
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false
+    },
+    "BOM-DIA": {
+      "palavras": [
+        "bom dia"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "BOA-TARDE": {
+      "palavras": [
+        "boa tarde"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "BOA-NOITE": {
+      "palavras": [
+        "boa noite"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "TUDO-BEM": {
+      "palavras": [
+        "tudo bem",
+        "tudo bom"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "POR-FAVOR": {
+      "palavras": [
+        "por favor"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "DESCULPA": {
+      "palavras": [
+        "desculpa",
+        "desculpe",
+        "perdão"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "PRAZER": {
+      "palavras": [
+        "prazer",
+        "muito prazer"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "BEM": {
+      "palavras": [
+        "bem"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "AMOR": {
+      "palavras": [
+        "amor"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "NOME": {
+      "palavras": [
+        "nome"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "LIBRAS": {
+      "palavras": [
+        "libras"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "SURDO": {
+      "palavras": [
+        "surdo",
+        "surda",
+        "surdos",
+        "surdas"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "OUVINTE": {
+      "palavras": [
+        "ouvinte",
+        "ouvintes"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "AMIGO": {
+      "palavras": [
+        "amigo",
+        "amiga",
+        "amigos",
+        "amigas"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "FAMÍLIA": {
+      "palavras": [
+        "família",
+        "familia"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "MÃE": {
+      "palavras": [
+        "mãe",
+        "mae"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "PAI": {
+      "palavras": [
+        "pai"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "CASA": {
+      "palavras": [
+        "casa"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "ÁGUA": {
+      "palavras": [
+        "água",
+        "agua"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "AJUDAR": {
+      "palavras": [
+        "ajudar",
+        "ajuda"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "ENTENDER": {
+      "palavras": [
+        "entender"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "GOSTAR": {
+      "palavras": [
+        "gostar"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "QUERER": {
+      "palavras": [
+        "querer"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "FALAR": {
+      "palavras": [
+        "falar"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "TRABALHAR": {
+      "palavras": [
+        "trabalhar",
+        "trabalho"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "ESTUDAR": {
+      "palavras": [
+        "estudar"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "COMER": {
+      "palavras": [
+        "comer"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "BEBER": {
+      "palavras": [
+        "beber"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "HOJE": {
+      "palavras": [
+        "hoje"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "AMANHÃ": {
+      "palavras": [
+        "amanhã",
+        "amanha"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "ONTEM": {
+      "palavras": [
+        "ontem"
+      ],
+      "expressao": "",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "ONDE": {
+      "palavras": [
+        "onde"
+      ],
+      "passos": null,
+      "expressao": "sobrancelhas franzidas (pergunta)",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "QUAL": {
+      "palavras": [
+        "qual"
+      ],
+      "passos": null,
+      "expressao": "sobrancelhas franzidas (pergunta)",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "COMO": {
+      "palavras": [
+        "como"
+      ],
+      "passos": null,
+      "expressao": "sobrancelhas franzidas (pergunta)",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "QUANDO": {
+      "palavras": [
+        "quando"
+      ],
+      "passos": null,
+      "expressao": "sobrancelhas franzidas (pergunta)",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "O-QUE": {
+      "palavras": [
+        "o que",
+        "oque",
+        "que"
+      ],
+      "passos": null,
+      "expressao": "sobrancelhas franzidas (pergunta)",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    },
+    "POR-QUE": {
+      "palavras": [
+        "por que",
+        "porque",
+        "por quê"
+      ],
+      "passos": null,
+      "expressao": "sobrancelhas franzidas (pergunta)",
+      "local": "",
+      "validado": false,
+      "pendente": true
+    }
+  }
+}
