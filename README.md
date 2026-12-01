@@ -105,3 +105,7 @@ Mesa digital multiplayer do RPG do Zito, aberta para qualquer pessoa, sem conta.
 | `ZITO_AI` | `0` desliga a IA do /zito sem novo deploy |
 
 Para conferir se a retransmissão está de pé, abra `/api/zito/status`: a rota faz um teste de ida e volta no Supabase Realtime e responde `{"realtime":"ok"}` ou a etapa que falhou (resultado guardado por 60 s). Se a mesa não abrir, o próprio app mostra o motivo: no topo do Mestre ("na rede" / "fora da rede") e na entrada do jogador.
+
+## Fale Libras (`/falelibras`)
+
+Fale em português e dois bracinhos 3D mostram como se diz em Libras. Experimental: não substitui intérprete. App estático em `public/falelibras`, gerado a partir de [`falelibras-src/`](falelibras-src/README.md) (`npm test` e `npm run build` lá dentro). Página de revisão dos sinais para a comunidade surda em `/falelibras/revisao`. Fora do Google (`noindex`).
