@@ -7,10 +7,13 @@ import { limparPassos, MOVES, SHAPES, type Passo } from "./rig";
 // e dá um parecer público. Só tarefas fixas: o navegador manda a palavra e a conversa, nunca um prompt.
 
 const MODEL = (process.env.FALELIBRAS_MODEL ?? "claude-sonnet-5-5").trim();
-export const agentEnabled = () => !!process.env.ANTHROPIC_API_KEY && process.env.FALELIBRAS_AI !== "0";
+// Chave própria do aprendiz, se houver (no Vercel ela foi criada com o nome "libras");
+// senão, a chave geral do site.
+const API_KEY = (process.env.FALELIBRAS_ANTHROPIC_API_KEY || process.env.libras || process.env.ANTHROPIC_API_KEY || "").trim();
+export const agentEnabled = () => !!API_KEY && process.env.FALELIBRAS_AI !== "0";
 
 let client: Anthropic | null = null;
-const getClient = () => (client ??= new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 40_000 }));
+const getClient = () => (client ??= new Anthropic({ apiKey: API_KEY, maxRetries: 1, timeout: 40_000 }));
 
 export type Fala = { de: "pessoa" | "agente"; texto: string };
 export type Ficha = {
