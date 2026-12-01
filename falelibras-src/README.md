@@ -36,3 +36,28 @@ npm run build   # gera ../public/falelibras (página, revisão e sinais.json)
 Exporte do Blender um GLB com uma malha ligada a 16 ossos com estes nomes (eixo Y ao longo do dedo, como no rig procedural):
 `punho`, `indicador_1..3`, `medio_1..3`, `anelar_1..3`, `minimo_1..3`, `polegar_1..3`.
 Teste com `?glb=/falelibras/mao.glb`. Se o arquivo faltar ou estiver sem algum osso, a mão procedural continua.
+
+## Sinais da comunidade (`/falelibras/comunidade`)
+
+Onde o tradutor ainda soletra, qualquer pessoa pode ensinar o sinal. Quem conduz é o **aprendiz**, um agente (Claude)
+faminto e implicante com Libras: pergunta configuração de mão, local, movimento, orientação da palma, número de mãos,
+expressão não manual, de onde vem o sinal (a analogia) e a variante regional. Soletração não vale como resposta.
+
+1. A pessoa conversa com o aprendiz e vê uma prévia aproximada nas mãos 3D.
+2. Ao publicar, o aprendiz relê a conversa, monta a ficha e dá um **parecer público** (concorda, tem dúvidas ou discorda).
+3. Qualquer pessoa concorda ou discorda. O voto pesa pelo perfil declarado: pessoa surda 3, intérprete 2, outras 1.
+4. Níveis: **nova** (sem votos) → **sugerida** (alguém concordou) → **conferida pela comunidade** (6 pontos, ao menos uma pessoa
+   surda ou intérprete, pouca discordância) ou **contestada**. Regra em `src/lib/falelibras/nivel.ts`.
+5. O tradutor usa a melhor sugestão **sugerida** ou **conferida** de cada palavra no lugar da soletração.
+   Uma **conferida** passa na frente até de um sinal do dicionário.
+
+| Onde | O que é |
+| --- | --- |
+| `src/comunidade.*` | a página (lista, votos, entrevista) |
+| `../src/lib/falelibras/agent.ts` | o aprendiz: personalidade, entrevista e parecer |
+| `../src/lib/falelibras/store.ts` | Supabase (ou memória temporária em desenvolvimento) |
+| `../src/app/api/falelibras/*` | `agente`, `sugestoes`, `votos` |
+| `../supabase/migrations/0006_falelibras_comunidade.sql` | tabelas e funções |
+
+**Moderação:** para tirar uma sugestão do ar, mude `status` para `oculta` na tabela `libras_sugestoes` (Supabase → Table editor).
+Sem login, os perfis são autodeclarados e um voto por aparelho é o melhor que dá: dá para burlar trocando de navegador.

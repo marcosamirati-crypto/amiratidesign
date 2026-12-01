@@ -35,5 +35,5 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules", "* - Copia", "* - Copia/**", "scripts"]
+  "exclude": ["node_modules", "* - Copia", "* - Copia/**", "scripts", "falelibras-src"]
 }

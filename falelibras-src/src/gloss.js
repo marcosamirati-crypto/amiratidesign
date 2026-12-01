@@ -33,14 +33,23 @@ conj('estudar', 'estudo estuda estudamos estudam estudei');
 conj('entender', 'entendo entende entendemos entendem entendi entendeu');
 conj('amar', 'amo ama amamos amam');
 conj('comer', 'comemos comem comi comeu');
+conj('sentir', 'sinto sente sentimos sentem senti sentiu');
 const PRON = { meu: 'MEU', minha: 'MEU', meus: 'MEU', minhas: 'MEU', seu: 'SEU', sua: 'SEU', seus: 'SEU', suas: 'SEU', nosso: 'NOSSO', nossa: 'NOSSO', ele: 'ELE', ela: 'ELE', eles: 'ELES', elas: 'ELES', nós: 'NÓS', nos_: 'NÓS', quem: 'QUEM' };
 
 /** Índice palavra → entrada do dicionário (sinais e números). */
-export function buildIndex(dict) {
+export function buildIndex(dict, comunidade = []) {
   const idx = new Map();
   const add = (phrase, entry) => { idx.set(phrase, entry); idx.set(plain(phrase), entry); };
   for (const [gloss, e] of Object.entries(dict.sinais)) for (const p of e.palavras) add(p, { gloss, kind: 'sign', ...e });
   for (const [n, e] of Object.entries(dict.numeros)) for (const p of e.palavras) add(p, { gloss: n, kind: 'number', ...e });
+  // sinais ensinados pela comunidade (já confirmados por alguém): entram onde o dicionário
+  // ainda soletra; um sinal "conferido" pela comunidade passa na frente do dicionário.
+  for (const c of comunidade) {
+    if (!c || !c.palavra || !Array.isArray(c.passos) || !c.passos.length) continue;
+    const cur = idx.get(c.palavra) || idx.get(plain(c.palavra));
+    if (cur && cur.passos && !cur.pendente && c.nivel !== 'conferida') continue;
+    add(c.palavra, { gloss: c.glosa, kind: 'sign', passos: c.passos, local: c.local || '', expressao: c.expressao || '', comunidade: c.nivel, palavras: [c.palavra] });
+  }
   return idx;
 }
 
@@ -113,11 +122,11 @@ export function toGloss(text, dict, index = buildIndex(dict)) {
   const words = seq.map((s) => {
     const e = s.entry;
     if (e && e.passos && !e.pendente) {
-      return { gloss: e.gloss, kind: e.kind, units: [{ label: e.gloss, steps: e.passos }], expressao: e.expressao || '', local: e.local || '', nota: e.nota };
+      return { gloss: e.gloss, kind: e.kind, units: [{ label: e.gloss, steps: e.passos }], expressao: e.expressao || '', local: e.local || '', nota: e.nota, comunidade: e.comunidade || null };
     }
     // sem forma revisada: soletra (a palavra original para nomes; o infinitivo para verbos)
     const spellFrom = e ? (e.kind === 'number' ? s.src : e.gloss) : s.src;
-    return { gloss: e ? e.gloss : s.gloss, kind: 'spell', units: spellUnits(dict, spellFrom), expressao: (e && e.expressao) || '' };
+    return { gloss: e ? e.gloss : s.gloss, kind: 'spell', units: spellUnits(dict, spellFrom), expressao: (e && e.expressao) || '', palavra: e ? (e.palavras?.[0] || s.src) : s.src };
   }).filter((w) => w.units.length);
 
   return { words, question: isQ };

@@ -83,6 +83,7 @@ body[data-state="done"] .w { color: var(--ink); }
 @keyframes lift { from { transform: translateY(3px); } }
 .note { margin: 8px 0 0; min-height: 18px; font-size: 13px; color: var(--mute); transition: opacity var(--t) var(--ease); }
 .note:empty { opacity: 0; }
+.note a { color: var(--ink); font-weight: 500; display: inline-block; padding: 12px 4px; margin: -12px -4px; animation: rise var(--t) var(--ease) both; }
 .examples { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
 .examples button { min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--fill); font-size: 15px; position: relative; transition: transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
 .examples button::before { content: ""; position: absolute; inset: -4px 0; } /* alvo de toque de 44px */

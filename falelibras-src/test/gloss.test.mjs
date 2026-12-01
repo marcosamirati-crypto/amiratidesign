@@ -60,3 +60,31 @@ test('todos os passos usam configurações e movimentos que existem', async () =
     if (p.move) assert.ok(MOVE_NAMES.includes(p.move), 'move ' + p.move);
   }
 });
+
+// ---------- sinais da comunidade ----------
+import { buildIndex } from '../src/gloss.js';
+const passos = [{ shape: 'B', move: 'tap', ms: 800 }];
+test('sinal da comunidade troca a soletração', () => {
+  const idx = buildIndex(dict, [{ palavra: 'gostar', glosa: 'GOSTAR', passos, nivel: 'sugerida' }]);
+  const w = toGloss('eu gosto de você', dict, idx).words[1];
+  assert.equal(w.kind, 'sign'); assert.equal(w.comunidade, 'sugerida'); assert.equal(w.units.length, 1);
+});
+test('palavra fora do dicionário também ganha o sinal da comunidade', () => {
+  const idx = buildIndex(dict, [{ palavra: 'café', glosa: 'CAFÉ', passos, nivel: 'sugerida' }]);
+  assert.equal(toGloss('café', dict, idx).words[0].kind, 'sign');
+});
+test('sugestão só "sugerida" não passa na frente de um sinal do dicionário; "conferida" passa', () => {
+  const s = buildIndex(dict, [{ palavra: 'tchau', glosa: 'TCHAU', passos, nivel: 'sugerida' }]);
+  assert.equal(toGloss('tchau', dict, s).words[0].comunidade, null);
+  const c = buildIndex(dict, [{ palavra: 'tchau', glosa: 'TCHAU', passos, nivel: 'conferida' }]);
+  assert.equal(toGloss('tchau', dict, c).words[0].comunidade, 'conferida');
+});
+test('o servidor conhece as mesmas configurações e movimentos que as mãos', async () => {
+  const { readFileSync } = await import('node:fs');
+  const ts = readFileSync(new URL('../../src/lib/falelibras/rig.ts', import.meta.url), 'utf8');
+  const list = (name) => JSON.parse(ts.match(new RegExp(`export const ${name} = (\\[[^\\]]*\\])`))[1]);
+  const SH = Object.keys((await import('../src/hand.js')).SHAPES);
+  const { MOVE_NAMES } = await import('../src/moves.js');
+  assert.deepEqual([...list('SHAPES')].sort(), [...SH].sort());
+  assert.deepEqual([...list('MOVES')].sort(), [...MOVE_NAMES].sort());
+});

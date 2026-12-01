@@ -19,6 +19,7 @@ const config = {
       { source: "/zito", destination: "/zito/index.html" },
       { source: "/falelibras", destination: "/falelibras/index.html" },
       { source: "/falelibras/revisao", destination: "/falelibras/revisao/index.html" },
+      { source: "/falelibras/comunidade", destination: "/falelibras/comunidade/index.html" },
     ];
   },
   // Página da MotaSat: o endereço oficial é /motasat. O antigo e a grafia com "o" levam para ele.
