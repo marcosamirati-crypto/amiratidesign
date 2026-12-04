@@ -7,7 +7,7 @@
 
   /* ───────────── ABERTURA · William ───────────── */
   add({ st: "abertura", k: "capa", kick: "Base Educação apresenta", t: "Previsões\npara 2027", sub: "Aponte a câmera para o QR e entre.", qr: true, m: q("Bem-vindo(a) ao Base Future", "A palestra já vai começar. Deixe este celular por perto: ele vai participar.") });
-  add({ st: "abertura", k: "video", t: "Vídeo de abertura", vimeo: "https://player.vimeo.com/video/1252548071?h=efe8804b42&autoplay=1&title=0&byline=0&portrait=0", m: q("Olhe para o telão.", "O vídeo de abertura está começando.") });
+  add({ st: "abertura", k: "video", t: "Vídeo de abertura", vid: "abertura", m: q("Olhe para o telão.", "O vídeo de abertura está começando.") });
   add({ st: "abertura", k: "capa", kick: "Base Future · 05.12.2026", t: "Previsões\npara 2027", sub: "O futuro não é uma previsão. É uma construção.", buzz: true, m: q("Previsões para 2027", "O futuro não é uma previsão. É uma construção.") });
   add({ st: "abertura", k: "palavra", t: "Abstratismo", m: q("Abstratismo", "Guarde esta palavra.") });
   add({ st: "abertura", k: "frase", t: "Até você se tornar consciente, o inconsciente irá dirigir a sua vida. E isso você vai chamar de destino.", by: "Carl Gustav Jung", m: q("“E isso você vai chamar de destino.”", "Carl Gustav Jung") });
@@ -97,7 +97,7 @@
   add({ st: "jornada", k: "jornada2", kick: "Clínicas que performam", t: "Jornada do paciente", m: q("Jornada do paciente", "Canais → listas → SDR → closer → planejamento → C1 → E2") });
   add({ st: "jornada", k: "lista", kick: "O que olhar em 2027", t: "E o principal!!!", items: ["Desenvolver o seu olhar e habilidade comercial", "Desenvolver habilidade de negócios"], m: q("O que olhar em 2027", "Olhar comercial e habilidade de negócios.") });
   add({ st: "jornada", k: "titulo", kick: "Lembrar que…", t: "Tudo começa por\nmarketing e canais\nde aquisição!", buzz: true, m: q("Tudo começa por marketing.", "E canais de aquisição.") });
-  add({ st: "jornada", k: "video", t: "Vídeo", vimeo: "https://player.vimeo.com/video/1252653565?h=95287ad787&autoplay=1&title=0&byline=0&portrait=0", m: q("Olhe para o telão.", "") });
+  add({ st: "jornada", k: "video", t: "Vídeo", vid: "jornada", m: q("Olhe para o telão.", "") });
   add({ st: "jornada", k: "titulo", kick: "Você vai decidir diferente", t: "Se algo não muda,\nnada muda.", buzz: true, m: q("Se algo não muda, nada muda.", "") });
 
   /* ───────────── PITCH ───────────── */

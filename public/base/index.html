@@ -75,7 +75,7 @@ input[type=range]{width:100%;margin-top:8px;accent-color:var(--acc);padding:0;bo
 <body>
 <div class="fog"></div><div class="grain"></div>
 <div id="app"></div>
-<div id="cue"><div class="arr">↑</div><div class="mono" style="opacity:.8">Este momento é com você</div><h2>Olhe para o palco.</h2></div>
+<div id="cue"><div class="arr">↑</div><div class="mono" style="opacity:.8" id="cuek">Este momento é com você</div><h2 id="cueh">Olhe para o palco.</h2></div>
 <div id="ask"></div>
 <div id="crono"></div>
 <script src="/base/vendor/supabase.js"></script>
@@ -127,9 +127,13 @@ function crono(on){const el=document.getElementById("crono");if(on){const s=SLID
 function buzz(){
  if(navigator.vibrate)navigator.vibrate([90,60,180]);ping();
  const b=document.getElementById("bdg");if(b){b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),700)}
- if(askFor)return;
- const q=document.getElementById("cue");q.classList.add("on");clearTimeout(buzz.t);buzz.t=setTimeout(()=>q.classList.remove("on"),2600)}
+ if(askFor||video)return;
+ cueText("Este momento é com você","Olhe para o palco.");const q=document.getElementById("cue");q.classList.add("on");clearTimeout(buzz.t);buzz.t=setTimeout(()=>q.classList.remove("on"),2600)}
 
+/* vídeo: o celular não reproduz nada, só pede para olhar o telão */
+let video=false;
+function cueText(k,h){document.getElementById("cuek").textContent=k;document.getElementById("cueh").textContent=h}
+function videoCue(s){video=!!(s&&s.k==="video");const q=document.getElementById("cue");clearTimeout(buzz.t);if(video){cueText("Vídeo no telão","Olhe para o telão.");q.classList.add("on")}else q.classList.remove("on")}
 /* pergunta: só sobe quando o palestrante está num slide de enquete */
 function ask(s){
  const el=document.getElementById("ask");
@@ -147,7 +151,7 @@ function voteM(){const x=+document.getElementById("mx").value,y=+document.getEle
 
 async function onCmd(p){const c=await BF.verify(p||{});if(!c||!(c.ts>lastTs)||typeof c.i!=="number"||!SLIDES[c.i])return;lastTs=c.ts;
  const prev=SLIDES[cur],s=SLIDES[c.i],changed=c.i!==cur;cur=c.i;
- if(changed){ask.edit=0;if(!prev||prev.st!==s.st)badge();ask(s)}
+ if(changed){ask.edit=0;if(!prev||prev.st!==s.st)badge();ask(s);videoCue(s)}
  if(c.buzz)buzz()}
 async function live(){
  badge();keepAwake();
