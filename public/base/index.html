@@ -39,6 +39,7 @@ button{font:inherit;font-size:17px;padding:16px 18px;border-radius:16px;border:0
 .shake{animation:sh .6s cubic-bezier(.36,.07,.19,.97) both}
 @keyframes sh{10%,90%{transform:translate3d(-2px,0,0)}20%,80%{transform:translate3d(5px,0,0)}30%,50%,70%{transform:translate3d(-9px,0,0) rotate(-1deg)}40%,60%{transform:translate3d(9px,0,0) rotate(1deg)}}
 #flash{position:fixed;inset:0;background:var(--acc);opacity:0;pointer-events:none;z-index:8;transition:opacity .5s}
+input[type=range]{width:100%;margin-top:10px;accent-color:var(--acc);padding:0;border:0;background:none}
 .gl{position:absolute;border-radius:22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:linear-gradient(145deg,rgba(255,255,255,.35),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.7);pointer-events:none}
 </style>
 </head>
@@ -46,37 +47,50 @@ button{font:inherit;font-size:17px;padding:16px 18px;border-radius:16px;border:0
 <div class="fog"></div><div id="flash"></div><div class="grain"></div>
 <div class="wrap" id="app"></div>
 <script src="/base/vendor/supabase.js"></script>
+<script src="/base/deck.js"></script>
 <script src="/base/shared.js"></script>
 <script>
-const {STAGES,CRONO,SLIDES}=BF;const app=document.getElementById("app");
-let me=JSON.parse(localStorage.getItem("bf_me")||"null"),cur=-1,rt=null,audio=null,myVotes=JSON.parse(localStorage.getItem("bf_v")||"{}");
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function theme(st){const c=STAGES[st];const r=document.documentElement.style;r.setProperty("--bg",c.bg);r.setProperty("--ink",c.ink);r.setProperty("--acc",c.acc);r.setProperty("--soft",c.soft);document.body.classList.toggle("dark",!!c.dark);document.querySelector('meta[name=theme-color]').content=c.bg}
+const {STAGES,CRONO}=BF,SLIDES=window.BF_DECK;const app=document.getElementById("app");
+let me=null,cur=-1,lastTs=0,rt=null,audio=null,myVotes={};
+try{me=JSON.parse(localStorage.getItem("bf_me")||"null");myVotes=JSON.parse(localStorage.getItem("bf_v")||"{}")}catch(e){}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function save(){try{localStorage.setItem("bf_v",JSON.stringify(myVotes))}catch(e){}}
+function theme(st){const c=STAGES[st]||STAGES.abertura;const r=document.documentElement.style;r.setProperty("--bg",c.bg);r.setProperty("--ink",c.ink);r.setProperty("--acc",c.acc);r.setProperty("--soft",c.soft);document.body.classList.toggle("dark",!!c.dark);document.querySelector('meta[name=theme-color]').content=c.bg}
 function hello(){
  theme("abertura");
  app.innerHTML=`<div class="top mono"><span>[ Base Future ]</span><span>05.12.2026</span></div>
  <div class="in" style="position:relative"><div class="gl" style="width:110px;height:110px;right:10px;top:-10px"></div><div class="mono" style="color:var(--acc);margin-bottom:16px">Previsões para 2027</div><h1>Oi! Como vai?</h1><p style="margin-top:16px">Este celular vai participar da apresentação com você. Antes, se apresenta:</p></div>
  <form class="card in" style="margin-top:28px" onsubmit="return join(event)"><label class="mono">Qual seu nome?</label><input id="n" autocomplete="given-name" maxlength="40" required><label class="mono" style="display:block;margin-top:18px">De onde você veio?</label><input id="c" placeholder="Cidade" maxlength="40"><button>Entrar no Base Future →</button><p class="mono" style="margin-top:14px;font-size:10px;text-transform:none;letter-spacing:0;opacity:.55">Seu nome aparece só durante o evento. Nada é guardado.</p></form>`;
 }
-function join(e){e.preventDefault();me={id:Math.random().toString(36).slice(2,10),n:document.getElementById("n").value.trim(),c:document.getElementById("c").value.trim()};localStorage.setItem("bf_me",JSON.stringify(me));unlock();live();return false}
-function unlock(){try{audio=new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();g.gain.value=0;o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.05)}catch(e){}}
+function join(e){e.preventDefault();me={id:Math.random().toString(36).slice(2,10),n:document.getElementById("n").value.trim(),c:document.getElementById("c").value.trim()};try{localStorage.setItem("bf_me",JSON.stringify(me))}catch(x){}unlock();live();return false}
+function unlock(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume&&audio.resume();const o=audio.createOscillator(),g=audio.createGain();g.gain.value=0;o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.05)}catch(e){}}
 function ping(){if(!audio)return;try{const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type="sine";o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(220,t+.35);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.42)}catch(e){}}
 function shake(){if(navigator.vibrate)navigator.vibrate([90,60,180]);ping();document.body.classList.remove("shake");void document.body.offsetWidth;document.body.classList.add("shake");const f=document.getElementById("flash");f.style.opacity=.35;setTimeout(()=>f.style.opacity=0,220)}
-function stageIdx(st){return CRONO.findIndex(c=>c.st===st)}
-function view(state){
- const s=SLIDES[state.i]||SLIDES[0],c=STAGES[s.st];theme(s.st);
- const ci=s.st==="intervalo"?({"Almoço + conexões":3,"Coffee break":7,"Obrigado!":9}[s.m.t]??3):stageIdx(s.st);
- const poll=s.poll?`<div style="margin-top:22px">${s.opts.map(o=>`<button class="opt ${myVotes[s.poll]===o?"sel":""}" onclick="vote('${s.poll}','${o}')"><span>${o}</span><span>${myVotes[s.poll]===o?"✓":""}</span></button>`).join("")}</div>`:"";
+function cronoIdx(s){if(s.crono!=null)return s.crono;return CRONO.findIndex(c=>c.st===s.st)}
+function interact(s){
+ if(!s.poll)return "";
+ if(s.poll==="matriz"){const v=myVotes.matriz||{x:5,y:5};return `<div style="margin-top:22px"><label class="mono" style="display:flex;justify-content:space-between">Técnico <b id="lx">${v.x}</b></label><input type="range" min="1" max="10" value="${v.x}" id="mx" oninput="lx.textContent=this.value"><label class="mono" style="display:flex;justify-content:space-between;margin-top:16px">Empresário <b id="ly">${v.y}</b></label><input type="range" min="1" max="10" value="${v.y}" id="my" oninput="ly.textContent=this.value"><button onclick="voteM()">${myVotes.matriz?"Atualizar minha posição ✓":"Me posicionar no telão →"}</button></div>`}
+ if(s.poll==="erros"){const n=(s.rows||[]).length;return `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px">${Array.from({length:n+1},(_,k)=>`<button class="opt ${myVotes.erros===String(k)?"sel":""}" style="justify-content:center;margin-top:0" onclick="vote('erros','${k}')">${k}</button>`).join("")}</div>`}
+ return `<div style="margin-top:22px">${(s.opts||[]).map(o=>`<button class="opt ${myVotes[s.poll]===o?"sel":""}" data-o="${esc(o)}" onclick="vote('${esc(s.poll)}',this.dataset.o)"><span>${esc(o)}</span><span>${myVotes[s.poll]===o?"✓":""}</span></button>`).join("")}</div>`}
+function view(){
+ const s=SLIDES[Math.max(cur,0)]||SLIDES[0],c=STAGES[s.st];theme(s.st);
+ const ci=cronoIdx(s),m=s.m||{t:s.t||"",s:""};
  app.innerHTML=`<div class="top mono"><span>[ ${esc(c.nome)} ]</span><span class="live"><i></i>ao vivo</span></div>
  <div class="mono" style="opacity:.7;margin-bottom:8px">Oi, ${esc(me.n)}${me.c?" · "+esc(me.c):""}</div>
- <div class="card in" style="position:relative;overflow:hidden;min-height:240px"><div class="gl" style="width:90px;height:90px;right:-20px;top:-20px"></div><div class="mono" style="color:var(--acc);margin-bottom:18px">Agora no telão</div><h2>${esc(s.m.t)}</h2>${s.m.s?`<p style="margin-top:14px">${esc(s.m.s)}</p>`:""}${poll}</div>
+ <div class="card in" style="position:relative;overflow:hidden;min-height:240px"><div class="gl" style="width:90px;height:90px;right:-20px;top:-20px"></div><div class="mono" style="color:var(--acc);margin-bottom:18px">Agora no telão</div><h2>${esc(m.t)}</h2>${m.s?`<p style="margin-top:14px">${esc(m.s)}</p>`:""}${interact(s)}</div>
  <div class="mono" style="margin:34px 0 10px;opacity:.7">Programação · sábado, 05 dez</div>
  <div>${CRONO.map((r,j)=>`<div class="row ${j===ci?"now":j<ci?"past":""}"><div class="mono" style="width:86px;flex:none;padding-top:3px">${r.h}–${r.f}</div><div><div style="font-size:16px">${esc(r.t)}</div><div style="font-size:14px;opacity:.65;margin-top:2px">${esc(r.s)}</div></div></div>`).join("")}</div>`;
 }
-function vote(poll,opt){myVotes[poll]=opt;localStorage.setItem("bf_v",JSON.stringify(myVotes));if(navigator.vibrate)navigator.vibrate(30);rt&&rt.send("vote",{poll,opt,id:me.id});view({i:cur})}
+function vote(poll,opt){myVotes[poll]=opt;save();if(navigator.vibrate)navigator.vibrate(30);rt&&rt.send("vote",{poll,opt,id:me.id});view()}
+function voteM(){const x=+document.getElementById("mx").value,y=+document.getElementById("my").value;myVotes.matriz={x,y};save();if(navigator.vibrate)navigator.vibrate(30);rt&&rt.send("vote",{poll:"matriz",x,y,id:me.id});view()}
+async function onCmd(p){const c=await BF.verify(p||{});if(!c||!(c.ts>lastTs)||typeof c.i!=="number"||!SLIDES[c.i])return;lastTs=c.ts;const changed=c.i!==cur;cur=c.i;
+ const busy=document.activeElement&&document.activeElement.type==="range";if(changed||!busy){if(changed)view()}if(c.buzz)shake()}
 async function live(){
- view({i:Math.max(cur,0)});
- try{rt=await BF.connect((ev,p)=>{if(ev==="state"){const changed=p.i!==cur;cur=p.i;if(changed||p.buzz){view(p);if(p.buzz)shake()}}});rt.send("hello",me)}catch(e){app.insertAdjacentHTML("afterbegin",'<p class="mono" style="color:#b0413e">sem conexão ao vivo — recarregue a página</p>')}
+ view();
+ try{rt=await BF.connect((ev,p)=>{if(ev==="cmd")onCmd(p)});rt.send("hello",me);
+  // reenvia votos já dados (se a página do palco recarregou)
+  setTimeout(()=>{for(const k in myVotes){if(k==="matriz")rt.send("vote",{poll:"matriz",...myVotes.matriz,id:me.id});else rt.send("vote",{poll:k,opt:myVotes[k],id:me.id})}},1500)
+ }catch(e){app.insertAdjacentHTML("afterbegin",'<p class="mono" style="color:#b0413e">sem conexão ao vivo — recarregue a página</p>')}
 }
 document.addEventListener("click",()=>{if(!audio)unlock()},{once:true});
 me?live():hello();
