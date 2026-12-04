@@ -126,8 +126,8 @@ function badge(){
  const s=SLIDES[Math.max(cur,0)]||SLIDES[0],c=STAGES[s.st];theme(s.st);
  const n=me.n||"",fs=n.length>14?44:n.length>9?58:72;
  app.innerHTML=`<div class="lanyard"><i></i><i></i></div>
- <div class="hang" id="bdg"><div class="card3d" id="c3d" onclick="flip()">
- <div class="face front badge"><div class="slot"></div><span class="tap mono">↺</span>
+ <div class="hang" id="bdg"><div class="card3d" id="c3d">
+ <div class="face front badge"><div class="slot"></div>
   <div class="top mono"><span>Base Future</span><span>05.12.26</span></div>
   <div class="mono" style="margin-top:6px;opacity:.5">Previsões para 2027</div>
   <div class="orb"></div>
@@ -135,13 +135,8 @@ function badge(){
   ${me.c?`<div class="city">${esc(me.c)}</div>`:""}
   <div class="role"><span class="mono" style="opacity:.6">Participante</span><span class="chip mono"><i></i>${esc(c.nome.split(" · ")[0])}</span></div>
  </div>
- <div class="face back badge"><div class="slot" style="margin-bottom:16px"></div>
-  <div class="hd"><span class="mono" style="color:var(--acc)">Programação</span><span class="mono" style="opacity:.55">Sáb · 05 dez</span></div>
-  <div style="padding:8px 24px 0;font-weight:300;font-size:30px;letter-spacing:-.04em;line-height:1">Um dia inteiro<br>sobre 2027.</div>
-  <div class="wheel" onclick="event.stopPropagation()"><div class="band"></div><div class="sc" id="sc"></div></div>
-  <div class="ft mono"><span>Role para ver</span><span>Toque para virar ↺</span></div>
  </div></div></div>`;
- buildWheel();
+
 }
 function flip(){const c=document.getElementById("c3d");c.classList.toggle("flipped");if(navigator.vibrate)navigator.vibrate(12);if(c.classList.contains("flipped"))centerNow()}
 /* programação em roda infinita, como o seletor de horas do iPhone */

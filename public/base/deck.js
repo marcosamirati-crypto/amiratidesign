@@ -6,7 +6,7 @@
   const q = (t, s) => ({ t, s: s || "" });
 
   /* ───────────── ABERTURA · William ───────────── */
-  add({ st: "abertura", k: "capa", kick: "Base Educação apresenta", t: "Previsões\npara 2027", sub: "Aponte a câmera para o QR e entre.", qr: true, m: q("Bem-vindo(a) ao Base Future", "A palestra já vai começar. Deixe este celular por perto: ele vai participar.") });
+  add({ st: "abertura", k: "capa", kick: "Base Educação apresenta", t: "Previsões\npara 2027", sub: "05.12.2026 · Fortaleza", m: q("Bem-vindo(a) ao Base Future", "A palestra já vai começar. Deixe este celular por perto: ele vai participar.") });
   add({ st: "abertura", k: "video", t: "Vídeo de abertura", vid: "abertura", m: q("Olhe para o telão.", "O vídeo de abertura está começando.") });
   add({ st: "abertura", k: "capa", kick: "Base Future · 05.12.2026", t: "Previsões\npara 2027", sub: "O futuro não é uma previsão. É uma construção.", buzz: true, m: q("Previsões para 2027", "O futuro não é uma previsão. É uma construção.") });
   add({ st: "abertura", k: "palavra", t: "Abstratismo", m: q("Abstratismo", "Guarde esta palavra.") });
@@ -23,7 +23,7 @@
   add({ st: "abertura", k: "geracao", n: "3", t: "Clínicas modernas, tecnológicas, bonitas, arquitetura impecável!", twist: "Só que…", m: q("Geração 3", "Só que…") });
   add({ st: "abertura", k: "lista", kick: "Só que…", t: "vendem.", all: true, items: ["Geram caixa", "Geram emprego (dignidade)", "Pagam impostos", "Geram bom relacionamento com fornecedores", "Geram comunidade"], foot: "Fazem desta nação um lugar melhor!", m: q("Só que… vendem.", "Geram caixa, emprego, impostos e comunidade.") });
   add({ st: "abertura", k: "titulo", kick: "O ÚNICO caminho que te mantém no jogo a partir de 2027 é…", t: "Masterizar seu\nconhecimento\nsobre negócios.", buzz: true, m: q("Masterizar negócios.", "O único caminho que te mantém no jogo a partir de 2027.") });
-  add({ st: "abertura", k: "matriz", kick: "Matriz do", t: "Técnico × Empresário", quad: false, live: true, poll: "matriz", m: q("Onde você está na matriz?", "Dê uma nota de 1 a 10 para você como técnico e como empresário. Seu ponto aparece no telão.") });
+  add({ st: "abertura", k: "matriz", kick: "Matriz do", t: "Técnico × Empresário", quad: false, live: true, qr: true, poll: "matriz", m: q("Onde você está na matriz?", "Dê uma nota de 1 a 10 para você como técnico e como empresário. Seu ponto aparece no telão.") });
   add({ st: "abertura", k: "matriz", kick: "Matriz do", t: "Técnico × Empresário", quad: true, live: true, poll: "matriz", m: q("Os 4 quadrantes", "Parasita · Base nova era · Zona de morte · Hospedeiro") });
   const perfis = [
     ["Parasita", "Empresário", ["Visa somente lucro.", "Vende a todo custo.", "Não sabe diferenciar o bom do ruim."], ["Acumula processos.", "Depende da sorte de uma pessoa tocar a clínica por ele.", "Turnover.", "Desqualifica a classe!", "Abre uma franquia sem saber operar."]],
@@ -31,10 +31,10 @@
     ["Zona de morte", "Neném", ["Sempre lamentando.", "Sem perspectiva.", "Trabalha para pagar o mínimo das contas, e olha lá.", "Age sem forças para nada."], ["Se escoram nas relações mais próximas.", "Trocariam facilmente de profissão, até para ganhar menos e trabalhar menos.", "São mornos.", "É o destino… Tá ruim, mas a vida é assim mesmo.", "Soltam aquela famosa frase: “a HOF já foi boa… melhor deixar pra lá.”"]],
   ];
   perfis.forEach(([nome, tipo, c, e]) => add({ st: "abertura", k: "perfil", nome, tipo, comp: c, efe: e, m: q(nome, tipo + ". Você conhece alguém assim?") }));
-  add({ st: "abertura", k: "matriz", kick: "Desenvolvimento ambidestro", t: "Basers da nova era", quad: true, hi: 1, live: true, poll: "matriz", buzz: true, m: q("Basers da nova era", "Técnico alto. Empresário alto. É para lá que vamos.") });
+  add({ st: "abertura", k: "matriz", kick: "Desenvolvimento ambidestro", t: "Basers da nova era", quad: true, hi: 1, live: true, nolive: true, img: false, poll: "matriz", buzz: true, m: q("Basers da nova era", "Técnico alto. Empresário alto. É para lá que vamos.") });
 
   /* ───────────── ILÍKIA · Alex Moreira ───────────── */
-  add({ st: "ilikia", k: "palestrante", kick: "Base Educação apresenta", nome: "Alex Moreira", cargo: "Fundador · Ilíkia", m: q("Alex Moreira", "Fundador da Ilíkia") });
+  add({ st: "ilikia", k: "palestrante", kick: "Ilíkia", nome: "Alex Moreira", cargo: "Fundador", img: ["gsrhl", "m"], m: q("Alex Moreira", "Fundador da Ilíkia") });
   // Páginas 27 a 59 da apresentação original do Alex (Google Slides do William), exportadas em 1920×1080.
   // Ficam idênticas ao original para o palestrante reconhecer cada tela e lembrar do texto. pg = número da página no original.
   const ref = (pg, t, s, o) => add(Object.assign({ st: "ilikia", k: "ref", pg, m: q(t, s) }, o || {}));
@@ -78,17 +78,20 @@
   add({ st: "consumo", k: "numero", kick: "Acesso a", t: "sistemas de gestão e CRM", n: 200, pre: "+", suf: "", dec: 0, m: q("+200 sistemas", "de gestão e CRM analisados.") });
   add({ st: "consumo", k: "cards", kick: "Avaliamos", t: "Dois lados da mesma clínica", cols: 2, big: true, cards: [["01", "Comportamento dos nossos alunos", ""], ["02", "Comportamento dos clientes finais", ""]], m: q("Avaliamos", "Alunos e clientes finais.") });
   add({ st: "consumo", k: "titulo", kick: "Identificamos", t: "Movimentos de consumo\ndiferentes por faixa de idade.", sub: "Em massa!", buzz: true, m: q("Identificamos", "Consumo diferente por faixa de idade. Em massa!") });
+  add({ st: "consumo", k: "faixas", kick: "Idade", t: "Evolução do consumo por faixa etária", only: 0, m: q("20 a 35 anos", "Entrada · Preventivo") });
+  add({ st: "consumo", k: "faixas", kick: "Idade", t: "Evolução do consumo por faixa etária", only: 1, m: q("35 a 45 anos", "Expansão · Sustentação") });
+  add({ st: "consumo", k: "faixas", kick: "Idade", t: "Evolução do consumo por faixa etária", only: 2, m: q("45+", "Avanço · Intervenções") });
   add({ st: "consumo", k: "faixas", kick: "Idade", t: "Evolução do consumo por faixa etária", poll: "faixa", opts: ["20 a 35", "35 a 45", "45+"], m: q("Qual a faixa da maioria das suas pacientes?", "Toque e responda.") });
   add({ st: "consumo", k: "palavra", t: "Erros comuns", sub: "identificados com nossos alunos", m: q("Erros comuns", "Conte quantos você já cometeu.") });
-  add({ st: "consumo", k: "erros", kick: "Erros comuns identificados com nossos alunos", t: "O erro e o impacto na clínica", rows: [["Especialização desalinhada com a demanda", "Desenvolvem competências para procedimentos que sua base de pacientes pouco consome."], ["Inversão da ordem de crescimento", "Especializam-se primeiro para depois tentar encontrar o público, sem validar a demanda."], ["Cardápio incompatível com o público", "Oferecem procedimentos que não correspondem ao momento de consumo dos pacientes."], ["Desperdício de capital", "Investem em especializações, equipamentos e estruturas com baixa utilização."], ["Posicionamento desconectado", "Comunicam um serviço para um perfil de paciente que ainda não conseguem atrair."], ["Descontinuidade da jornada", "Buscam novos pacientes sem desenvolver o potencial da base atual."], ["Ilusão de crescimento pelo ticket médio", "Acreditam que procedimentos mais caros necessariamente significam faturar mais."]], poll: "erros", m: q("Quantos destes 7 erros você já cometeu?", "Responda com sinceridade. Só o total aparece.") });
+  add({ st: "consumo", k: "erros", all: true, kick: "Erros comuns identificados com nossos alunos", t: "O erro e o impacto na clínica", rows: [["Especialização desalinhada com a demanda", "Desenvolvem competências para procedimentos que sua base de pacientes pouco consome."], ["Inversão da ordem de crescimento", "Especializam-se primeiro para depois tentar encontrar o público, sem validar a demanda."], ["Cardápio incompatível com o público", "Oferecem procedimentos que não correspondem ao momento de consumo dos pacientes."], ["Desperdício de capital", "Investem em especializações, equipamentos e estruturas com baixa utilização."], ["Posicionamento desconectado", "Comunicam um serviço para um perfil de paciente que ainda não conseguem atrair."], ["Descontinuidade da jornada", "Buscam novos pacientes sem desenvolver o potencial da base atual."], ["Ilusão de crescimento pelo ticket médio", "Acreditam que procedimentos mais caros necessariamente significam faturar mais."]], poll: "erros", m: q("Quantos destes 7 erros você já cometeu?", "Responda com sinceridade. Só o total aparece.") });
   add({ st: "consumo", k: "palavra", t: "E o que fazer?", buzz: true, m: q("E o que fazer?", "") });
-  add({ st: "consumo", k: "decisoes", kick: "Plano de ação 2027", t: "5 decisões que você precisa tomar.", items: [["Quem eu quero atender?", "Definição de público."], ["O que eu quero vender?", "Definição de cardápio."], ["O que eu preciso aprender?", "Direcionamento educacional."], ["Onde eu preciso investir?", "Alocação de capital."], ["Como vou atrair esse público?", "Marketing e canais de aquisição."]], m: q("5 decisões para 2027", "Público · cardápio · aprendizado · investimento · aquisição") });
+  add({ st: "consumo", k: "decisoes", all: true, kick: "Plano de ação 2027", t: "5 decisões que você precisa tomar.", items: [["Quem eu quero atender?", "Definição de público."], ["O que eu quero vender?", "Definição de cardápio."], ["O que eu preciso aprender?", "Direcionamento educacional."], ["Onde eu preciso investir?", "Alocação de capital."], ["Como vou atrair esse público?", "Marketing e canais de aquisição."]], m: q("5 decisões para 2027", "Público · cardápio · aprendizado · investimento · aquisição") });
 
   /* ───────────── INTERVALO ───────────── */
   add({ st: "intervalo", k: "palavra", t: "Almoço + conexões", sub: "Voltamos às 14h30", crono: 3, m: q("Almoço + conexões", "Voltamos às 14h30.") });
 
   /* ───────────── DINÂMICA ───────────── */
-  add({ st: "dinamica", k: "palavra", t: "Dinâmica", sub: "Celular na mão.", buzz: true, m: q("Dinâmica!", "Fique com o celular na mão.") });
+  add({ st: "dinamica", k: "palavra", t: "Dinâmica", buzz: true, m: q("Dinâmica!", "") });
   add({ st: "dinamica", k: "titulo", kick: "E se…", t: "Eu fosse você.", m: q("E se… eu fosse você?", "") });
 
   /* ───────────── JORNADA DO PACIENTE ───────────── */
@@ -97,8 +100,8 @@
   add({ st: "jornada", k: "palavra", t: "Modo antigo", sub: "Clínicas", m: q("Modo antigo", "") });
   add({ st: "jornada", k: "jornada1", kick: "Modo antigo", t: "Jornada atual", m: q("Jornada atual", "Tudo depende do doutor e da recepcionista.") });
   add({ st: "jornada", k: "palavra", t: "Performam", sub: "Clínicas que", m: q("Clínicas que performam", "") });
-  add({ st: "jornada", k: "jornada2", kick: "Clínicas que performam", t: "Jornada do paciente", m: q("Jornada do paciente", "Canais → listas → SDR → closer → planejamento → C1 → E2") });
-  add({ st: "jornada", k: "lista", kick: "O que olhar em 2027", t: "E o principal!!!", items: ["Desenvolver o seu olhar e habilidade comercial", "Desenvolver habilidade de negócios"], m: q("O que olhar em 2027", "Olhar comercial e habilidade de negócios.") });
+  add({ st: "jornada", k: "jornada2", all: true, kick: "Clínicas que performam", t: "Jornada do paciente", m: q("Jornada do paciente", "Canais → listas → SDR → closer → planejamento → C1 → E2") });
+  add({ st: "jornada", k: "lista", all: true, kick: "O que olhar em 2027", t: "E o principal!!!", items: ["Desenvolver o seu olhar e habilidade comercial", "Desenvolver habilidade de negócios"], m: q("O que olhar em 2027", "Olhar comercial e habilidade de negócios.") });
   add({ st: "jornada", k: "titulo", kick: "Lembrar que…", t: "Tudo começa por\nmarketing e canais\nde aquisição!", buzz: true, m: q("Tudo começa por marketing.", "E canais de aquisição.") });
   add({ st: "jornada", k: "video", t: "Vídeo", vid: "jornada", m: q("Olhe para o telão.", "") });
   add({ st: "jornada", k: "titulo", kick: "Você vai decidir diferente", t: "Se algo não muda,\nnada muda.", buzz: true, m: q("Se algo não muda, nada muda.", "") });
