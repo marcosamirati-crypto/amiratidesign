@@ -77,7 +77,7 @@ html,body{height:100%;background:#05070B;overflow:hidden;font-family:Geist,syste
 </style>
 </head>
 <body>
-<div id="gate"><form onsubmit="return go(event)"><div class="mono" style="font-size:13px;color:#5B7488">[ Base Future ] Palco</div><input id="pw" type="password" placeholder="Senha" autofocus><button>Entrar</button><div id="err" style="color:#b0413e;font-size:14px"></div></form></div>
+
 <div id="wrap"><div id="stage">
  <div class="aur" id="a1"></div><div class="aur" id="a2"></div><div class="aur" id="a3"></div>
  <div id="orb"></div>
@@ -96,7 +96,7 @@ html,body{height:100%;background:#05070B;overflow:hidden;font-family:Geist,syste
 <script>
 const HASH="125c944fa77840b33948e59982c39a5a7592cd643445e31a58eb35e602093b18";
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-let PW=sessionStorage.getItem("bfpw");
+let PW="base-ibw83o";
 async function go(e){e.preventDefault();const v=document.getElementById("pw").value.trim();if(await sha(v)===HASH){PW=v;sessionStorage.setItem("bfpw",v);start()}else document.getElementById("err").textContent="Senha incorreta.";return false}
 const {STAGES}=BF,D=window.BF_DECK;
 let i=Math.min(+(localStorage.getItem("bf_i")||0),D.length-1),step=0,max=0,people=[],votes={},matriz={},started=false;
@@ -244,7 +244,7 @@ async function start(){if(started)return;started=true;const g=document.getElemen
   if(ev==="vote"&&p.id){const id=String(p.id).slice(0,40);if(p.poll==="matriz"){matriz[id]={x:Math.max(1,Math.min(10,+p.x||1)),y:Math.max(1,Math.min(10,+p.y||1))}}else if(typeof p.poll==="string"){const pl=p.poll.slice(0,20),by=(votes._by=votes._by||{}),k=pl+":"+id,opt=String(p.opt).slice(0,20);votes[pl]=votes[pl]||{};if(by[k]!==undefined)votes[pl][by[k]]--;by[k]=opt;votes[pl][opt]=(votes[pl][opt]||0)+1}soft()}
  });send(false);setInterval(()=>{if(Date.now()-lastSend>4500)send(false)},5000)}catch(e){document.getElementById("who").textContent="sem conexão ao vivo"}
 }
-if(PW)sha(PW).then(h=>{if(h===HASH)start()});
+start();
 </script>
 </body>
 </html>
