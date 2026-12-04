@@ -2,10 +2,14 @@ name: basefuture-pdf
 on:
   push:
     branches: [pdf-export]
+    paths: ['.github/workflows/basefuture-pdf.yml']
+permissions:
+  contents: write
 jobs:
   pdf:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install playwright pillow img2pdf && python -m playwright install --with-deps chromium
@@ -32,7 +36,8 @@ jobs:
           PY
           python r.py
           mkdir out && mv slide-*.jpg out/
-      - uses: actions/upload-artifact@v4
-        with: { name: pdf, path: Base-Future-Previsoes-2027.pdf }
-      - uses: actions/upload-artifact@v4
-        with: { name: slides, path: out/ }
+      - name: commit
+        run: |
+          mkdir -p exports/slides && mv out/*.jpg exports/slides/ && mv Base-Future-Previsoes-2027.pdf exports/
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add exports && git commit -m "exports [skip ci]" && git push
