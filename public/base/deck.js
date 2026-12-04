@@ -97,7 +97,7 @@
   add({ st: "jornada", k: "jornada2", kick: "Clínicas que performam", t: "Jornada do paciente", m: q("Jornada do paciente", "Canais → listas → SDR → closer → planejamento → C1 → E2") });
   add({ st: "jornada", k: "lista", kick: "O que olhar em 2027", t: "E o principal!!!", items: ["Desenvolver o seu olhar e habilidade comercial", "Desenvolver habilidade de negócios"], m: q("O que olhar em 2027", "Olhar comercial e habilidade de negócios.") });
   add({ st: "jornada", k: "titulo", kick: "Lembrar que…", t: "Tudo começa por\nmarketing e canais\nde aquisição!", buzz: true, m: q("Tudo começa por marketing.", "E canais de aquisição.") });
-  add({ st: "jornada", k: "video", t: "Vídeo", vimeo: "", m: q("Olhe para o telão.", "") });
+  add({ st: "jornada", k: "video", t: "Vídeo", vimeo: "https://player.vimeo.com/video/1252653565?h=95287ad787&autoplay=1&title=0&byline=0&portrait=0", m: q("Olhe para o telão.", "") });
   add({ st: "jornada", k: "titulo", kick: "Você vai decidir diferente", t: "Se algo não muda,\nnada muda.", buzz: true, m: q("Se algo não muda, nada muda.", "") });
 
   /* ───────────── PITCH ───────────── */
