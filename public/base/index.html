@@ -29,9 +29,14 @@ button{font:inherit;font-size:17px;padding:16px 18px;border-radius:16px;border:0
 .lanyard{position:absolute;top:0;left:50%;width:120px;height:calc(50dvh - 255px);transform:translateX(-50%);display:flex;justify-content:space-between;pointer-events:none}
 .lanyard i{width:16px;height:100%;background:linear-gradient(var(--acc),color-mix(in srgb,var(--acc) 70%,black));border-radius:0 0 4px 4px;opacity:.85;transition:background 1.2s}
 .lanyard i:first-child{transform:skewX(8deg)}.lanyard i:last-child{transform:skewX(-8deg)}
-.badge{position:relative;width:min(84vw,340px);aspect-ratio:54/86;border-radius:26px;padding:26px 24px 22px;display:flex;flex-direction:column;
+.hang{position:relative;width:min(84vw,340px);aspect-ratio:54/86;transform-origin:50% -40px;animation:in .9s var(--e) both,sway 7s ease-in-out .9s infinite;perspective:1400px}
+.card3d{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.card3d.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.face.back{transform:rotateY(180deg)}
+.badge{position:absolute;inset:0;border-radius:26px;padding:26px 24px 22px;display:flex;flex-direction:column;
  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:linear-gradient(150deg,rgba(255,255,255,.88),rgba(255,255,255,.55));border:1px solid rgba(255,255,255,.95);
- box-shadow:inset 0 1px 0 #fff,0 40px 80px -30px rgba(5,4,18,.35);transform-origin:50% -40px;animation:sway 7s ease-in-out infinite}
+ box-shadow:inset 0 1px 0 #fff,0 40px 80px -30px rgba(5,4,18,.35)}
 .dark .badge{background:linear-gradient(150deg,rgba(141,204,255,.16),rgba(255,255,255,.04));border-color:rgba(190,225,255,.3);box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
 @keyframes sway{50%{transform:rotate(1.2deg)}}
 .slot{width:54px;height:9px;border-radius:9px;margin:0 auto 22px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
@@ -44,6 +49,20 @@ button{font:inherit;font-size:17px;padding:16px 18px;border-radius:16px;border:0
 .chip{display:inline-flex;align-items:center;gap:7px;color:var(--acc)}
 .chip i{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pu 2.4s infinite}
 @keyframes pu{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
+.tap{position:absolute;right:22px;top:16px;opacity:.3;font-size:14px}
+.back{padding:22px 0 18px!important}
+.back .hd{padding:0 24px;display:flex;justify-content:space-between;align-items:baseline}
+.wheel{position:relative;flex:1;margin-top:14px;overflow:hidden}
+.wheel .band{position:absolute;left:14px;right:14px;top:50%;height:96px;margin-top:-48px;border-radius:18px;background:color-mix(in srgb,var(--acc) 11%,transparent);border:1px solid color-mix(in srgb,var(--acc) 22%,transparent);pointer-events:none}
+.wheel .sc{position:absolute;inset:0;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 26%,#000 74%,transparent);mask-image:linear-gradient(transparent,#000 26%,#000 74%,transparent);perspective:600px}
+.wheel .sc::-webkit-scrollbar{display:none}
+.it{height:96px;scroll-snap-align:center;padding:14px 26px 0;transform-origin:50% 50%;will-change:transform,opacity}
+.it .h{display:flex;justify-content:space-between;align-items:center}
+.it .t{font-size:19px;letter-spacing:-.02em;margin-top:6px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .s{font-size:13px;opacity:.6;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it.now .h b{color:var(--acc)}
+.now-tag{font-size:9px;color:#fff;background:var(--acc);padding:4px 7px;border-radius:99px}
+.back .ft{padding:12px 24px 0;display:flex;justify-content:space-between;opacity:.45}
 .hint{margin-top:26px;text-align:center;opacity:.55}
 .hint b{display:block;font-weight:300;font-size:15px;letter-spacing:0;text-transform:none;font-family:Geist,system-ui,sans-serif;margin-top:6px}
 .foot{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;text-align:center}
@@ -77,7 +96,6 @@ input[type=range]{width:100%;margin-top:8px;accent-color:var(--acc);padding:0;bo
 <div id="app"></div>
 <div id="cue"><div class="arr">↑</div><div class="mono" style="opacity:.8" id="cuek">Este momento é com você</div><h2 id="cueh">Olhe para o palco.</h2></div>
 <div id="ask"></div>
-<div id="crono"></div>
 <script src="/base/vendor/supabase.js"></script>
 <script src="/base/deck.js"></script>
 <script src="/base/shared.js"></script>
@@ -108,7 +126,8 @@ function badge(){
  const s=SLIDES[Math.max(cur,0)]||SLIDES[0],c=STAGES[s.st];theme(s.st);
  const n=me.n||"",fs=n.length>14?44:n.length>9?58:72;
  app.innerHTML=`<div class="lanyard"><i></i><i></i></div>
- <div class="badge in" id="bdg"><div class="slot"></div>
+ <div class="hang" id="bdg"><div class="card3d" id="c3d" onclick="flip()">
+ <div class="face front badge"><div class="slot"></div><span class="tap mono">↺</span>
   <div class="top mono"><span>Base Future</span><span>05.12.26</span></div>
   <div class="mono" style="margin-top:6px;opacity:.5">Previsões para 2027</div>
   <div class="orb"></div>
@@ -116,13 +135,29 @@ function badge(){
   ${me.c?`<div class="city">${esc(me.c)}</div>`:""}
   <div class="role"><span class="mono" style="opacity:.6">Participante</span><span class="chip mono"><i></i>${esc(c.nome.split(" · ")[0])}</span></div>
  </div>
- <div class="hint mono">Guarde o celular. Ele vibra quando for a sua vez.<b>A apresentação está no palco ↑</b></div>
- <div class="foot mono"><a href="#" onclick="crono(true);return false">Programação do dia</a></div>`;
+ <div class="face back badge"><div class="slot" style="margin-bottom:16px"></div>
+  <div class="hd"><span class="mono" style="color:var(--acc)">Programação</span><span class="mono" style="opacity:.55">Sáb · 05 dez</span></div>
+  <div style="padding:8px 24px 0;font-weight:300;font-size:30px;letter-spacing:-.04em;line-height:1">Um dia inteiro<br>sobre 2027.</div>
+  <div class="wheel" onclick="event.stopPropagation()"><div class="band"></div><div class="sc" id="sc"></div></div>
+  <div class="ft mono"><span>Role para ver</span><span>Toque para virar ↺</span></div>
+ </div></div></div>`;
+ buildWheel();
 }
-function crono(on){const el=document.getElementById("crono");if(on){const s=SLIDES[Math.max(cur,0)],ci=s.crono!=null?s.crono:CRONO.findIndex(c=>c.st===s.st);
- el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><span class="mono" style="opacity:.7">Programação · sáb, 05 dez</span><a href="#" class="mono" style="color:var(--acc);text-decoration:none" onclick="crono(false);return false">Fechar ✕</a></div>${CRONO.map((r,j)=>`<div class="row ${j===ci?"now":j<ci?"past":""}"><div class="mono" style="width:86px;flex:none;padding-top:3px">${r.h}–${r.f}</div><div><div style="font-size:16px">${esc(r.t)}</div><div style="font-size:14px;opacity:.65;margin-top:2px">${esc(r.s)}</div></div></div>`).join("")}`}
- el.classList.toggle("on",on)}
-
+function flip(){const c=document.getElementById("c3d");c.classList.toggle("flipped");if(navigator.vibrate)navigator.vibrate(12);if(c.classList.contains("flipped"))centerNow()}
+/* programação em roda infinita, como o seletor de horas do iPhone */
+const REP=9,IH=96;let wheelBusy=false,lastIdx=-1;
+function nowIdx(){const s=SLIDES[Math.max(cur,0)];return s.crono!=null?s.crono:CRONO.findIndex(c=>c.st===s.st)}
+function buildWheel(){const sc=document.getElementById("sc");if(!sc)return;const ni=nowIdx();let h=`<div style="height:calc(50% - ${IH/2}px)"></div>`;
+ for(let r=0;r<REP;r++)CRONO.forEach((x,j)=>{h+=`<div class="it ${j===ni?"now":""}"><div class="h"><b class="mono" style="font-size:12px;letter-spacing:.1em">${x.h} — ${x.f}</b>${j===ni?'<span class="now-tag mono">agora</span>':""}</div><div class="t">${esc(x.t.split(" · ").pop())}</div><div class="s">${esc((x.t.includes(" · ")?x.t.split(" · ")[0]+" · ":"")+x.s)}</div></div>`});
+ h+=`<div style="height:calc(50% - ${IH/2}px)"></div>`;sc.innerHTML=h;
+ sc.addEventListener("scroll",()=>{if(!wheelBusy)requestAnimationFrame(paint)},{passive:true});centerNow()}
+function centerNow(){const sc=document.getElementById("sc");if(!sc)return;const L=CRONO.length;sc.style.scrollSnapType="none";sc.scrollTop=(Math.floor(REP/2)*L+Math.max(nowIdx(),0))*IH;requestAnimationFrame(()=>{sc.style.scrollSnapType="";paint()})}
+function paint(){const sc=document.getElementById("sc");if(!sc)return;const L=CRONO.length,span=L*IH,top=sc.scrollTop;
+ // laço infinito: ao chegar perto das pontas, volta para o miolo sem que se perceba
+ if(top<span*2||top>span*(REP-3)){wheelBusy=true;sc.style.scrollSnapType="none";sc.scrollTop=top+(top<span*2?span*3:-span*3);requestAnimationFrame(()=>{sc.style.scrollSnapType="";wheelBusy=false});return}
+ const c=top+sc.clientHeight/2-(sc.clientHeight/2-IH/2),its=sc.children;
+ for(let k=1;k<its.length-1;k++){const d=((k-1)*IH-top)/IH,ad=Math.min(Math.abs(d),3.2);const el=its[k];el.style.transform=`rotateX(${-d*20}deg) scale(${1-ad*.07})`;el.style.opacity=1-ad*.26}
+ const idx=Math.round(top/IH);if(idx!==lastIdx){if(lastIdx>=0&&navigator.vibrate)navigator.vibrate(3);lastIdx=idx}}
 /* tremor + "olhe para o palco" */
 function buzz(){
  if(navigator.vibrate)navigator.vibrate([90,60,180]);ping();
