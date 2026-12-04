@@ -3,7 +3,7 @@
 window.BF = (function () {
   const STAGES = {
     abertura: { nome: "Abertura", bg: "#EEF2F5", ink: "#0A0F1A", acc: "#5B7488", soft: "#A3C5CE" },
-    ilikia: { nome: "Ilíkia · Alex Moreira", bg: "#EEEAE0", ink: "#1E2419", acc: "#4E5B44", soft: "#B7BFA2" },
+    ilikia: { nome: "Ilíkia · Alex Moreira", bg: "#F5F2EC", ink: "#2E362E", acc: "#525A4A", soft: "#B49F84" }, // paleta da apresentação original do Alex
     consumo: { nome: "Comportamento de consumo", bg: "#E8F0F8", ink: "#0A1E33", acc: "#2B6CB0", soft: "#8DCCFF" },
     dinamica: { nome: "Dinâmica", bg: "#EAF1F4", ink: "#0A1A22", acc: "#2F7A8A", soft: "#9FD3DC" },
     jornada: { nome: "Jornada do paciente 2027", bg: "#E4EAF3", ink: "#08162B", acc: "#1D4E8F", soft: "#9DB4D6" },
