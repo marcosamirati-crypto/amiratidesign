@@ -48,5 +48,8 @@ window.BF = (function () {
     } catch (e) { return null; }
   }
 
-  return { verify, STAGES, CRONO, get SLIDES() { return window.BF_DECK; }, connect };
+  // Trocar a "rodada" apaga, na próxima abertura, os participantes e as respostas guardados nos celulares e no palco.
+  const RODADA = "evento-2026-12-05";
+  try { if (localStorage.getItem("bf_rodada") !== RODADA) { ["bf_me", "bf_v", "bf_i"].forEach((k) => localStorage.removeItem(k)); localStorage.setItem("bf_rodada", RODADA); } } catch (e) {}
+  return { RODADA, verify, STAGES, CRONO, get SLIDES() { return window.BF_DECK; }, connect };
 })();
