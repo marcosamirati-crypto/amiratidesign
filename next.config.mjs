@@ -20,6 +20,9 @@ const config = {
       { source: "/falelibras", destination: "/falelibras/index.html" },
       { source: "/falelibras/revisao", destination: "/falelibras/revisao/index.html" },
       { source: "/falelibras/comunidade", destination: "/falelibras/comunidade/index.html" },
+      // Base Future (evento do William Bermejo): /base = celular da plateia, /basefutureadmin = palco/telão.
+      { source: "/base", destination: "/base/index.html" },
+      { source: "/basefutureadmin", destination: "/basefutureadmin/index.html" },
     ];
   },
   // Página da MotaSat: o endereço oficial é /motasat. O antigo e a grafia com "o" levam para ele.
@@ -41,6 +44,10 @@ const config = {
       { source: "/zito/:path*", headers: noindex },
       { source: "/falelibras", headers: noindex },
       { source: "/falelibras/:path*", headers: noindex },
+      { source: "/base", headers: noindex },
+      { source: "/base/:path*", headers: noindex },
+      { source: "/basefutureadmin", headers: noindex },
+      { source: "/basefutureadmin/:path*", headers: noindex },
       // o microfone só pode ser pedido por esta página (e nunca por iframes de terceiros)
       { source: "/falelibras", headers: [{ key: "Permissions-Policy", value: "microphone=(self)" }] },
     ];
