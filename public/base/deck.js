@@ -107,8 +107,8 @@
   add({ st: "jornada", k: "titulo", kick: "Você vai decidir diferente", t: "Se algo não muda,\nnada muda.", buzz: true, m: q("Se algo não muda, nada muda.", "") });
 
   /* ───────────── PITCH ───────────── */
-  add({ st: "pitch", k: "oferta", buzz: true, m: q("R$ 4.990", "Garanta sua vaga com R$ 990. Bônus exclusivo para as 10 primeiras.") });
-  add({ st: "pitch", k: "qr2", m: q("Garanta sua vaga com R$ 990", "Aponte a câmera para o QR no telão.") });
+  add({ st: "pitch", k: "oferta", buzz: true, m: q("R$ 4.990", "Garanta sua vaga com R$ 1.000. Bônus exclusivo para as 10 primeiras.") });
+  add({ st: "pitch", k: "qr2", m: q("Garanta sua vaga com R$ 1.000", "Aponte a câmera para o QR no telão.") });
   add({ st: "intervalo", k: "palavra", t: "Voltamos já.", sub: "Coffee break · 17h30 Galderma", crono: 7, m: q("Coffee break", "Voltamos às 17h30.") });
 
   /* ───────────── GALDERMA ───────────── */
