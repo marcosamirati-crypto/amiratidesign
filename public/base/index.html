@@ -5,94 +5,157 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#EEF2F5">
-<title>Base Future · Previsões para 2027</title>
+<title>Base Future · Crachá</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100dvh;background:var(--bg);color:var(--ink);transition:background .8s,color .8s;overflow-x:hidden}
-:root{--bg:#EEF2F5;--ink:#0A0F1A;--acc:#5B7488;--soft:#A3C5CE}
-.fog{position:fixed;inset:-20%;z-index:-1;background:radial-gradient(60% 40% at 30% 20%,rgba(255,255,255,.85),transparent 70%),radial-gradient(70% 50% at 80% 100%,color-mix(in srgb,var(--soft) 60%,transparent),transparent 70%);transition:background .8s}
-.dark .fog{background:radial-gradient(70% 50% at 80% 100%,color-mix(in srgb,var(--soft) 80%,transparent),transparent 70%)}
-.grain{position:fixed;inset:0;pointer-events:none;opacity:.3;mix-blend-mode:multiply;z-index:9;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-.wrap{max-width:520px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 22px 40px}
-.mono{font-family:"Geist Mono",monospace;text-transform:uppercase;letter-spacing:.12em;font-size:11px}
-.top{display:flex;justify-content:space-between;opacity:.7;margin-bottom:28px}
-.card{border-radius:24px;padding:24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.45));border:1px solid rgba(255,255,255,.9);box-shadow:0 20px 40px -24px rgba(5,4,18,.2)}
-.dark .card{background:linear-gradient(145deg,rgba(141,204,255,.12),rgba(255,255,255,.04));border-color:rgba(190,225,255,.3)}
-h1{font-weight:300;letter-spacing:-.04em;line-height:1;font-size:44px}
-h2{font-weight:300;letter-spacing:-.03em;line-height:1.05;font-size:34px}
-p{font-size:17px;line-height:1.45;opacity:.8}
-input{width:100%;font:inherit;font-size:18px;padding:16px 18px;border-radius:16px;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.85);margin-top:12px;color:#0A0F1A}
-button{font:inherit;font-size:17px;padding:16px 18px;border-radius:16px;border:0;background:var(--ink);color:var(--bg);width:100%;margin-top:16px;cursor:pointer}
-.opt{background:rgba(255,255,255,.7);color:var(--ink);border:1px solid rgba(0,0,0,.1);text-align:left;display:flex;justify-content:space-between}
+:root{--bg:#EEF2F5;--ink:#0A0F1A;--acc:#5B7488;--soft:#A3C5CE;--e:cubic-bezier(.16,.84,.24,1)}
+html,body{height:100%}
+body{font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--ink);transition:background 1.2s,color 1.2s;overflow:hidden;-webkit-user-select:none;user-select:none}
+.fog{position:fixed;inset:-20%;z-index:0;background:radial-gradient(55% 35% at 25% 15%,rgba(255,255,255,.9),transparent 70%),radial-gradient(70% 50% at 80% 100%,color-mix(in srgb,var(--soft) 65%,transparent),transparent 70%);animation:fg 18s ease-in-out infinite}
+@keyframes fg{50%{transform:translate(4%,-3%) scale(1.05)}}
+.dark .fog{background:radial-gradient(70% 50% at 80% 100%,color-mix(in srgb,var(--soft) 90%,transparent),transparent 70%)}
+.grain{position:fixed;inset:0;pointer-events:none;opacity:.28;mix-blend-mode:multiply;z-index:9;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.dark .grain{mix-blend-mode:screen;opacity:.12}
+.mono{font-family:"Geist Mono",monospace;text-transform:uppercase;letter-spacing:.14em;font-size:11px}
+#app{position:relative;z-index:2;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(18px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom))}
+.hello{width:100%;max-width:420px}
+.hello h1{font-weight:300;letter-spacing:-.045em;line-height:1;font-size:46px}
+.hello p{font-size:17px;line-height:1.45;opacity:.75;margin-top:14px}
+.field{margin-top:26px}
+input{width:100%;font:inherit;font-size:19px;padding:16px 18px;border-radius:16px;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.85);margin-top:10px;color:#0A0F1A;-webkit-user-select:text;user-select:text}
+button{font:inherit;font-size:17px;padding:16px 18px;border-radius:16px;border:0;background:var(--ink);color:var(--bg);width:100%;margin-top:22px;cursor:pointer}
+.lanyard{position:absolute;top:0;left:50%;width:120px;height:calc(50dvh - 255px);transform:translateX(-50%);display:flex;justify-content:space-between;pointer-events:none}
+.lanyard i{width:16px;height:100%;background:linear-gradient(var(--acc),color-mix(in srgb,var(--acc) 70%,black));border-radius:0 0 4px 4px;opacity:.85;transition:background 1.2s}
+.lanyard i:first-child{transform:skewX(8deg)}.lanyard i:last-child{transform:skewX(-8deg)}
+.badge{position:relative;width:min(84vw,340px);aspect-ratio:54/86;border-radius:26px;padding:26px 24px 22px;display:flex;flex-direction:column;
+ backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:linear-gradient(150deg,rgba(255,255,255,.88),rgba(255,255,255,.55));border:1px solid rgba(255,255,255,.95);
+ box-shadow:inset 0 1px 0 #fff,0 40px 80px -30px rgba(5,4,18,.35);transform-origin:50% -40px;animation:sway 7s ease-in-out infinite}
+.dark .badge{background:linear-gradient(150deg,rgba(141,204,255,.16),rgba(255,255,255,.04));border-color:rgba(190,225,255,.3);box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+@keyframes sway{50%{transform:rotate(1.2deg)}}
+.slot{width:54px;height:9px;border-radius:9px;margin:0 auto 22px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.badge .top{display:flex;justify-content:space-between;opacity:.65}
+.badge .orb{width:84px;height:84px;border-radius:50%;margin-top:30px;background:radial-gradient(circle at 32% 28%,#fff 0,rgba(255,255,255,.4) 12%,transparent 26%),radial-gradient(circle at 65% 75%,var(--soft),transparent 60%),radial-gradient(circle,rgba(255,255,255,.1),rgba(255,255,255,.5));box-shadow:inset -8px -10px 20px rgba(5,4,18,.1),inset 6px 8px 16px rgba(255,255,255,.6);animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-6px)}}
+.badge .name{font-weight:300;letter-spacing:-.05em;line-height:.92;margin-top:auto;word-break:break-word}
+.badge .city{font-size:17px;opacity:.65;margin-top:10px}
+.badge .role{margin-top:22px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);display:flex;justify-content:space-between;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:7px;color:var(--acc)}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pu 2.4s infinite}
+@keyframes pu{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
+.hint{margin-top:26px;text-align:center;opacity:.55}
+.hint b{display:block;font-weight:300;font-size:15px;letter-spacing:0;text-transform:none;font-family:Geist,system-ui,sans-serif;margin-top:6px}
+.foot{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;text-align:center}
+.foot a{color:inherit;opacity:.4;text-decoration:none}
+#cue{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;background:var(--acc);color:#fff;opacity:0;pointer-events:none;transition:opacity .5s}
+#cue.on{opacity:1}
+#cue h2{font-weight:300;font-size:44px;letter-spacing:-.04em;line-height:1;margin-top:16px}
+#cue .arr{font-size:40px;font-weight:200;animation:up 1s ease-in-out infinite}
+@keyframes up{50%{transform:translateY(-10px)}}
+.shake{animation:sh .6s cubic-bezier(.36,.07,.19,.97) both!important}
+@keyframes sh{10%,90%{transform:translate3d(-2px,0,0)}20%,80%{transform:translate3d(5px,0,0)}30%,50%,70%{transform:translate3d(-9px,0,0) rotate(-2deg)}40%,60%{transform:translate3d(9px,0,0) rotate(2deg)}}
+#ask{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:22px 22px calc(22px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:var(--bg);box-shadow:0 -30px 60px -20px rgba(5,4,18,.3);transform:translateY(105%);transition:transform .7s var(--e)}
+#ask.on{transform:none}
+#ask h3{font-weight:300;font-size:26px;letter-spacing:-.03em;line-height:1.1;margin-top:8px}
+.opt{background:rgba(255,255,255,.75);color:var(--ink);border:1px solid rgba(0,0,0,.1);text-align:left;display:flex;justify-content:space-between;margin-top:10px}
 .dark .opt{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
 .opt.sel{background:var(--acc);color:#fff;border-color:transparent}
-.live{display:inline-flex;align-items:center;gap:8px}
-.live i{width:8px;height:8px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 0 #2fbf71;animation:pu 1.6s infinite}
-@keyframes pu{70%{box-shadow:0 0 0 10px transparent}}
-.row{display:flex;gap:14px;padding:14px 0;border-top:1px solid rgba(127,127,127,.18);align-items:flex-start}
-.row.now{background:color-mix(in srgb,var(--acc) 12%,transparent);margin:0 -14px;padding:14px;border-radius:14px;border-color:transparent}
+input[type=range]{width:100%;margin-top:8px;accent-color:var(--acc);padding:0;border:0;background:none}
+.done{text-align:center;padding:14px 0 4px;font-size:16px}
+#crono{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;padding:calc(22px + env(safe-area-inset-top)) 22px 40px;transform:translateY(100%);transition:transform .6s var(--e)}
+#crono.on{transform:none}
+.row{display:flex;gap:14px;padding:14px 0;border-top:1px solid rgba(127,127,127,.18)}
+.row.now{background:color-mix(in srgb,var(--acc) 12%,transparent);margin:0 -12px;padding:14px 12px;border-radius:14px;border-color:transparent}
 .row.past{opacity:.4}
-.in{animation:in .7s cubic-bezier(.2,.7,.2,1) both}
-@keyframes in{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-.shake{animation:sh .6s cubic-bezier(.36,.07,.19,.97) both}
-@keyframes sh{10%,90%{transform:translate3d(-2px,0,0)}20%,80%{transform:translate3d(5px,0,0)}30%,50%,70%{transform:translate3d(-9px,0,0) rotate(-1deg)}40%,60%{transform:translate3d(9px,0,0) rotate(1deg)}}
-#flash{position:fixed;inset:0;background:var(--acc);opacity:0;pointer-events:none;z-index:8;transition:opacity .5s}
-input[type=range]{width:100%;margin-top:10px;accent-color:var(--acc);padding:0;border:0;background:none}
-.gl{position:absolute;border-radius:22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:linear-gradient(145deg,rgba(255,255,255,.35),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.7);pointer-events:none}
+.in{animation:in .9s var(--e) both}
+@keyframes in{from{opacity:0;transform:translateY(30px);filter:blur(8px)}}
 </style>
 </head>
 <body>
-<div class="fog"></div><div id="flash"></div><div class="grain"></div>
-<div class="wrap" id="app"></div>
+<div class="fog"></div><div class="grain"></div>
+<div id="app"></div>
+<div id="cue"><div class="arr">↑</div><div class="mono" style="opacity:.8">Este momento é com você</div><h2>Olhe para o palco.</h2></div>
+<div id="ask"></div>
+<div id="crono"></div>
 <script src="/base/vendor/supabase.js"></script>
 <script src="/base/deck.js"></script>
 <script src="/base/shared.js"></script>
 <script>
 const {STAGES,CRONO}=BF,SLIDES=window.BF_DECK;const app=document.getElementById("app");
-let me=null,cur=-1,lastTs=0,rt=null,audio=null,myVotes={};
+let me=null,cur=-1,lastTs=0,rt=null,audio=null,myVotes={},lock=null,askFor=null;
 try{me=JSON.parse(localStorage.getItem("bf_me")||"null");myVotes=JSON.parse(localStorage.getItem("bf_v")||"{}")}catch(e){}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function save(){try{localStorage.setItem("bf_v",JSON.stringify(myVotes))}catch(e){}}
-function theme(st){const c=STAGES[st]||STAGES.abertura;const r=document.documentElement.style;r.setProperty("--bg",c.bg);r.setProperty("--ink",c.ink);r.setProperty("--acc",c.acc);r.setProperty("--soft",c.soft);document.body.classList.toggle("dark",!!c.dark);document.querySelector('meta[name=theme-color]').content=c.bg}
+const save=()=>{try{localStorage.setItem("bf_v",JSON.stringify(myVotes))}catch(e){}};
+function theme(st){const c=STAGES[st]||STAGES.abertura,r=document.documentElement.style;r.setProperty("--bg",c.bg);r.setProperty("--ink",c.ink);r.setProperty("--acc",c.acc);r.setProperty("--soft",c.soft);document.body.classList.toggle("dark",!!c.dark);document.querySelector('meta[name=theme-color]').content=c.bg}
+
+/* tela sempre acesa: Wake Lock, reativado ao voltar para a aba */
+async function keepAwake(){try{if("wakeLock" in navigator&&document.visibilityState==="visible"&&(!lock||lock.released))lock=await navigator.wakeLock.request("screen")}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")keepAwake()});
+
 function hello(){
  theme("abertura");
- app.innerHTML=`<div class="top mono"><span>[ Base Future ]</span><span>05.12.2026</span></div>
- <div class="in" style="position:relative"><div class="gl" style="width:110px;height:110px;right:10px;top:-10px"></div><div class="mono" style="color:var(--acc);margin-bottom:16px">Previsões para 2027</div><h1>Oi! Como vai?</h1><p style="margin-top:16px">Este celular vai participar da apresentação com você. Antes, se apresenta:</p></div>
- <form class="card in" style="margin-top:28px" onsubmit="return join(event)"><label class="mono">Qual seu nome?</label><input id="n" autocomplete="given-name" maxlength="40" required><label class="mono" style="display:block;margin-top:18px">De onde você veio?</label><input id="c" placeholder="Cidade" maxlength="40"><button>Entrar no Base Future →</button><p class="mono" style="margin-top:14px;font-size:10px;text-transform:none;letter-spacing:0;opacity:.55">Seu nome aparece só durante o evento. Nada é guardado.</p></form>`;
+ app.innerHTML=`<div class="hello in"><div class="mono" style="color:var(--acc);margin-bottom:16px">[ Base Future ] · 05.12.2026</div><h1>Oi! Como vai?</h1><p>Vamos montar o seu crachá do dia.</p>
+ <form onsubmit="return join(event)"><div class="field"><label class="mono">Qual seu nome?</label><input id="n" autocomplete="given-name" maxlength="24" required></div><div class="field"><label class="mono">De onde você veio?</label><input id="c" placeholder="Cidade" maxlength="32"></div><button>Criar meu crachá →</button></form>
+ <p class="mono" style="margin-top:16px;font-size:10px;text-transform:none;letter-spacing:0;opacity:.5">Seu nome aparece só durante o evento. Nada é guardado.</p></div>`;
 }
-function join(e){e.preventDefault();me={id:Math.random().toString(36).slice(2,10),n:document.getElementById("n").value.trim(),c:document.getElementById("c").value.trim()};try{localStorage.setItem("bf_me",JSON.stringify(me))}catch(x){}unlock();live();return false}
+function join(e){e.preventDefault();me={id:Math.random().toString(36).slice(2,10),n:document.getElementById("n").value.trim(),c:document.getElementById("c").value.trim()};try{localStorage.setItem("bf_me",JSON.stringify(me))}catch(x){}unlock();keepAwake();live();return false}
 function unlock(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume&&audio.resume();const o=audio.createOscillator(),g=audio.createGain();g.gain.value=0;o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.05)}catch(e){}}
-function ping(){if(!audio)return;try{const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type="sine";o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(220,t+.35);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.42)}catch(e){}}
-function shake(){if(navigator.vibrate)navigator.vibrate([90,60,180]);ping();document.body.classList.remove("shake");void document.body.offsetWidth;document.body.classList.add("shake");const f=document.getElementById("flash");f.style.opacity=.35;setTimeout(()=>f.style.opacity=0,220)}
-function cronoIdx(s){if(s.crono!=null)return s.crono;return CRONO.findIndex(c=>c.st===s.st)}
-function interact(s){
- if(!s.poll)return "";
- if(s.poll==="matriz"){const v=myVotes.matriz||{x:5,y:5};return `<div style="margin-top:22px"><label class="mono" style="display:flex;justify-content:space-between">Técnico <b id="lx">${v.x}</b></label><input type="range" min="1" max="10" value="${v.x}" id="mx" oninput="lx.textContent=this.value"><label class="mono" style="display:flex;justify-content:space-between;margin-top:16px">Empresário <b id="ly">${v.y}</b></label><input type="range" min="1" max="10" value="${v.y}" id="my" oninput="ly.textContent=this.value"><button onclick="voteM()">${myVotes.matriz?"Atualizar minha posição ✓":"Me posicionar no telão →"}</button></div>`}
- if(s.poll==="erros"){const n=(s.rows||[]).length;return `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px">${Array.from({length:n+1},(_,k)=>`<button class="opt ${myVotes.erros===String(k)?"sel":""}" style="justify-content:center;margin-top:0" onclick="vote('erros','${k}')">${k}</button>`).join("")}</div>`}
- return `<div style="margin-top:22px">${(s.opts||[]).map(o=>`<button class="opt ${myVotes[s.poll]===o?"sel":""}" data-o="${esc(o)}" onclick="vote('${esc(s.poll)}',this.dataset.o)"><span>${esc(o)}</span><span>${myVotes[s.poll]===o?"✓":""}</span></button>`).join("")}</div>`}
-function view(){
+function ping(){if(!audio)return;try{const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type="sine";o.frequency.setValueAtTime(660,t);o.frequency.exponentialRampToValueAtTime(330,t+.3);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.37)}catch(e){}}
+
+/* o crachá */
+function badge(){
  const s=SLIDES[Math.max(cur,0)]||SLIDES[0],c=STAGES[s.st];theme(s.st);
- const ci=cronoIdx(s),m=s.m||{t:s.t||"",s:""};
- app.innerHTML=`<div class="top mono"><span>[ ${esc(c.nome)} ]</span><span class="live"><i></i>ao vivo</span></div>
- <div class="mono" style="opacity:.7;margin-bottom:8px">Oi, ${esc(me.n)}${me.c?" · "+esc(me.c):""}</div>
- <div class="card in" style="position:relative;overflow:hidden;min-height:240px"><div class="gl" style="width:90px;height:90px;right:-20px;top:-20px"></div><div class="mono" style="color:var(--acc);margin-bottom:18px">Agora no telão</div><h2>${esc(m.t)}</h2>${m.s?`<p style="margin-top:14px">${esc(m.s)}</p>`:""}${interact(s)}</div>
- <div class="mono" style="margin:34px 0 10px;opacity:.7">Programação · sábado, 05 dez</div>
- <div>${CRONO.map((r,j)=>`<div class="row ${j===ci?"now":j<ci?"past":""}"><div class="mono" style="width:86px;flex:none;padding-top:3px">${r.h}–${r.f}</div><div><div style="font-size:16px">${esc(r.t)}</div><div style="font-size:14px;opacity:.65;margin-top:2px">${esc(r.s)}</div></div></div>`).join("")}</div>`;
+ const n=me.n||"",fs=n.length>14?44:n.length>9?58:72;
+ app.innerHTML=`<div class="lanyard"><i></i><i></i></div>
+ <div class="badge in" id="bdg"><div class="slot"></div>
+  <div class="top mono"><span>Base Future</span><span>05.12.26</span></div>
+  <div class="mono" style="margin-top:6px;opacity:.5">Previsões para 2027</div>
+  <div class="orb"></div>
+  <div class="name" style="font-size:${fs}px">${esc(n)}</div>
+  ${me.c?`<div class="city">${esc(me.c)}</div>`:""}
+  <div class="role"><span class="mono" style="opacity:.6">Participante</span><span class="chip mono"><i></i>${esc(c.nome.split(" · ")[0])}</span></div>
+ </div>
+ <div class="hint mono">Guarde o celular. Ele vibra quando for a sua vez.<b>A apresentação está no palco ↑</b></div>
+ <div class="foot mono"><a href="#" onclick="crono(true);return false">Programação do dia</a></div>`;
 }
-function vote(poll,opt){myVotes[poll]=opt;save();if(navigator.vibrate)navigator.vibrate(30);rt&&rt.send("vote",{poll,opt,id:me.id});view()}
-function voteM(){const x=+document.getElementById("mx").value,y=+document.getElementById("my").value;myVotes.matriz={x,y};save();if(navigator.vibrate)navigator.vibrate(30);rt&&rt.send("vote",{poll:"matriz",x,y,id:me.id});view()}
-async function onCmd(p){const c=await BF.verify(p||{});if(!c||!(c.ts>lastTs)||typeof c.i!=="number"||!SLIDES[c.i])return;lastTs=c.ts;const changed=c.i!==cur;cur=c.i;
- const busy=document.activeElement&&document.activeElement.type==="range";if(changed||!busy){if(changed)view()}if(c.buzz)shake()}
+function crono(on){const el=document.getElementById("crono");if(on){const s=SLIDES[Math.max(cur,0)],ci=s.crono!=null?s.crono:CRONO.findIndex(c=>c.st===s.st);
+ el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><span class="mono" style="opacity:.7">Programação · sáb, 05 dez</span><a href="#" class="mono" style="color:var(--acc);text-decoration:none" onclick="crono(false);return false">Fechar ✕</a></div>${CRONO.map((r,j)=>`<div class="row ${j===ci?"now":j<ci?"past":""}"><div class="mono" style="width:86px;flex:none;padding-top:3px">${r.h}–${r.f}</div><div><div style="font-size:16px">${esc(r.t)}</div><div style="font-size:14px;opacity:.65;margin-top:2px">${esc(r.s)}</div></div></div>`).join("")}`}
+ el.classList.toggle("on",on)}
+
+/* tremor + "olhe para o palco" */
+function buzz(){
+ if(navigator.vibrate)navigator.vibrate([90,60,180]);ping();
+ const b=document.getElementById("bdg");if(b){b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),700)}
+ if(askFor)return;
+ const q=document.getElementById("cue");q.classList.add("on");clearTimeout(buzz.t);buzz.t=setTimeout(()=>q.classList.remove("on"),2600)}
+
+/* pergunta: só sobe quando o palestrante está num slide de enquete */
+function ask(s){
+ const el=document.getElementById("ask");
+ if(!s||!s.poll){askFor=null;el.classList.remove("on");return}
+ askFor=s.poll;const answered=s.poll==="matriz"?!!myVotes.matriz:myVotes[s.poll]!=null;
+ const q=(s.m&&s.m.t)||s.t;let body="";
+ if(answered&&!ask.edit)body=`<div class="done">Resposta enviada ✓ <a href="#" class="mono" style="color:var(--acc);margin-left:8px" onclick="ask.edit=1;ask(SLIDES[cur]);return false">mudar</a></div><div class="mono" style="text-align:center;opacity:.5;margin-top:8px">Agora olhe para o telão ↑</div>`;
+ else if(s.poll==="matriz"){const v=myVotes.matriz||{x:5,y:5};body=`<label class="mono" style="display:flex;justify-content:space-between;margin-top:16px">Técnico <b id="lx">${v.x}</b></label><input type="range" min="1" max="10" value="${v.x}" id="mx" oninput="lx.textContent=this.value"><label class="mono" style="display:flex;justify-content:space-between;margin-top:14px">Empresário <b id="ly">${v.y}</b></label><input type="range" min="1" max="10" value="${v.y}" id="my" oninput="ly.textContent=this.value"><button onclick="voteM()">Enviar →</button>`}
+ else if(s.poll==="erros"){const n=(s.rows||[]).length;body=`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px">${Array.from({length:n+1},(_,k)=>`<button class="opt ${myVotes.erros===String(k)?"sel":""}" style="justify-content:center" onclick="vote('erros','${k}')">${k}</button>`).join("")}</div>`}
+ else body=(s.opts||[]).map(o=>`<button class="opt ${myVotes[s.poll]===o?"sel":""}" data-o="${esc(o)}" onclick="vote('${esc(s.poll)}',this.dataset.o)"><span>${esc(o)}</span><span>${myVotes[s.poll]===o?"✓":""}</span></button>`).join("");
+ el.innerHTML=`<div class="mono" style="color:var(--acc)">Pergunta do palco · responda e volte</div><h3>${esc(q)}</h3>${body}`;
+ el.classList.add("on")}
+function vote(poll,opt){myVotes[poll]=opt;save();ask.edit=0;if(navigator.vibrate)navigator.vibrate(30);rt&&rt.send("vote",{poll,opt,id:me.id});ask(SLIDES[cur])}
+function voteM(){const x=+document.getElementById("mx").value,y=+document.getElementById("my").value;myVotes.matriz={x,y};save();ask.edit=0;if(navigator.vibrate)navigator.vibrate(30);rt&&rt.send("vote",{poll:"matriz",x,y,id:me.id});ask(SLIDES[cur])}
+
+async function onCmd(p){const c=await BF.verify(p||{});if(!c||!(c.ts>lastTs)||typeof c.i!=="number"||!SLIDES[c.i])return;lastTs=c.ts;
+ const prev=SLIDES[cur],s=SLIDES[c.i],changed=c.i!==cur;cur=c.i;
+ if(changed){ask.edit=0;if(!prev||prev.st!==s.st)badge();ask(s)}
+ if(c.buzz)buzz()}
 async function live(){
- view();
+ badge();keepAwake();
  try{rt=await BF.connect((ev,p)=>{if(ev==="cmd")onCmd(p)});rt.send("hello",me);
-  // reenvia votos já dados (se a página do palco recarregou)
   setTimeout(()=>{for(const k in myVotes){if(k==="matriz")rt.send("vote",{poll:"matriz",...myVotes.matriz,id:me.id});else rt.send("vote",{poll:k,opt:myVotes[k],id:me.id})}},1500)
- }catch(e){app.insertAdjacentHTML("afterbegin",'<p class="mono" style="color:#b0413e">sem conexão ao vivo — recarregue a página</p>')}
+ }catch(e){app.insertAdjacentHTML("beforeend",'<p class="mono" style="color:#b0413e;margin-top:16px">sem conexão — recarregue a página</p>')}
 }
-document.addEventListener("click",()=>{if(!audio)unlock()},{once:true});
+document.addEventListener("click",()=>{unlock();keepAwake()},{once:true});
 me?live():hello();
 </script>
 </body>
