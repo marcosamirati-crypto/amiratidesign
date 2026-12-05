@@ -8,6 +8,7 @@ const config = {
   // App de teste do IPES (página única em public/ipes). Fica em /ipes e fora do Google.
   // Achado (proposta de rebranding do Mercado Mais Barato, página única em public/achado). Fica em /achado e fora do Google.
   // Survival or Dice, o RPG do Zito (app estático em public/zito + rotas /api/zito). Fica em /zito e fora do Google.
+  // Rumble Club (caixinha da viagem pela América do Sul, página única em public/theclub). Fica em /theclub e fora do Google.
   // Fale Libras (app estático em public/falelibras, gerado por falelibras-src/). Fica em /falelibras e fora do Google.
   async rewrites() {
     return [
@@ -17,6 +18,7 @@ const config = {
       { source: "/ipes", destination: "/ipes/index.html" },
       { source: "/achado", destination: "/achado/index.html" },
       { source: "/zito", destination: "/zito/index.html" },
+      { source: "/theclub", destination: "/theclub/index.html" },
       { source: "/falelibras", destination: "/falelibras/index.html" },
       { source: "/falelibras/revisao", destination: "/falelibras/revisao/index.html" },
       { source: "/falelibras/comunidade", destination: "/falelibras/comunidade/index.html" },
@@ -42,6 +44,8 @@ const config = {
       { source: "/achado/:path*", headers: noindex },
       { source: "/zito", headers: noindex },
       { source: "/zito/:path*", headers: noindex },
+      { source: "/theclub", headers: noindex },
+      { source: "/theclub/:path*", headers: noindex },
       { source: "/falelibras", headers: noindex },
       { source: "/falelibras/:path*", headers: noindex },
       { source: "/base", headers: noindex },

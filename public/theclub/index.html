@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rumble Club</title>
+<meta name="description" content="4 lutadores contra a América do Sul. Roleta do destino, meta de cada um e a caixinha do clube.">
+<meta property="og:title" content="Rumble Club vs América do Sul">
+<meta property="og:description" content="Roleta do destino, quanto cada um guarda por mês e a caixinha do clube.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: cartaz de luta de boxe, barulhento mas preciso nos números
+   IDEA o pôster de uma noite de luta: 4 lutadores, cada mês de poupança é um round
+   PICTURE o ringue visto de cima, um lutador em cada corner, a caixinha enchendo no centro
+   COLOUR papel branco, tinta preta, vermelho de pôster #e10600; à noite, ringue preto
+   TYPE Anton (letreiro de cartaz) + Archivo
+   LAYOUT laptop: título em cima, ringue + placar lado a lado; celular: título, ringue, controles */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#0b0b0b,#f4f4f4);--mute:light-dark(#5c5c5c,#a8a8a8);--red:#e10600;--line:light-dark(#0b0b0b,#f4f4f4);--soft:light-dark(#f1f1f1,#1a1a1a);--mat:light-dark(#f6f6f6,#151515)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.big{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.02;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(32px,5vw,52px);text-wrap:balance}
+p{margin:0 0 12px}
+.mute{color:var(--mute)}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;font-size:16px;color:var(--ink)}
+.btn{min-height:44px;padding:0 18px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer}
+.btn:hover{background:var(--soft)}.btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.field{display:grid;gap:4px;font-weight:600;font-size:14px}
+.field select,.field input{min-height:44px;border:2px solid var(--line);background:var(--bg);padding:0 10px;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--red);color:#fff}
+.hero .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px}
+.hero h1{font-size:clamp(64px,13vw,168px);line-height:.88}
+.hero .vs{font-family:Anton,Impact,sans-serif;font-size:clamp(22px,3vw,34px);line-height:1.1;max-width:22ch}
+.count{display:flex;gap:10px;flex-wrap:wrap}
+.count div{border:2px solid #fff;padding:8px 14px;text-align:center}
+.count b{display:block;font-family:Anton,Impact,sans-serif;font-size:clamp(30px,4vw,44px);font-weight:400;line-height:1}
+.count span{font-size:13px}
+</style>
+<header class="band hero">
+ <div class="wrap top">
+  <div>
+   <h1>Rumble<br>Club</h1>
+  </div>
+  <div>
+   <p class="vs">4 lutadores contra a América do Sul. Cada mês guardando é um round.</p>
+   <div class="count" id="count"></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.arena{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.ring{position:relative;width:100%;aspect-ratio:1;max-width:620px}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ring text{font-family:Archivo,sans-serif}
+.card{border:2px solid var(--line)}
+.card h3{margin:0;padding:12px 16px;background:var(--ink);color:var(--bg);font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;letter-spacing:.01em}
+.fighters{display:grid}
+.ft{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 16px;border-top:2px solid var(--line)}
+.ft:first-of-type{border-top:0}
+.ft b{font-size:18px}
+.ft .m{font-family:Anton,Impact,sans-serif;font-size:26px;text-align:right;line-height:1.1}
+.ft small{font-size:13px;color:var(--mute)}
+.bar{grid-column:1/-1;height:10px;background:var(--soft);margin-top:6px}
+.bar i{display:block;height:100%;background:var(--red);transition:width .6s}
+.ctrl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px;border-top:2px solid var(--line)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:14px 16px;background:var(--soft)}
+.tot .big{font-size:clamp(34px,5vw,48px)}
+@media(max-width:820px){.arena{grid-template-columns:minmax(0,1fr)}.ring{margin:0 auto}}
+</style>
+<section class="band">
+ <div class="wrap arena">
+  <div class="ring" id="ring" role="img" aria-label="Ringue com o quanto cada lutador já guardou"><svg id="ringsvg" viewBox="0 0 600 600"></svg></div>
+  <div class="card">
+   <h3>Card da luta</h3>
+   <div class="fighters" id="fighters"></div>
+   <div class="ctrl">
+    <label class="field">Destino<select id="dest"></select></label>
+    <label class="field">Estilo<select id="style"><option value="m">Mochilão</option><option value="c">Conforto</option></select></label>
+    <label class="field">Dias de viagem<input id="days" type="number" min="3" max="45" inputmode="numeric"></label>
+    <label class="field">Embarque<input id="date" type="date"></label>
+    <label class="field">Reserva de emergência<select id="res"><option value="0.1">10%</option><option value="0.15">15%</option><option value="0.2">20%</option></select></label>
+    <label class="field">Dólar em reais<input id="fx" type="number" step="0.01" min="1"></label>
+   </div>
+   <div class="tot"><span>Meta do clube</span><span class="big num" id="goal"></span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.dark{background:var(--ink);color:var(--bg)}
+.roul{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.wheel{position:relative;width:min(100%,440px);aspect-ratio:1;margin:0 auto}
+.wheel svg{position:absolute;inset:0;width:100%;height:100%}
+#wheelg{transform-origin:300px 300px;transition:transform 4.2s cubic-bezier(.12,.7,.08,1)}
+.pin{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border:16px solid transparent;border-top:30px solid var(--red);z-index:2}
+.rank{display:grid;gap:6px;margin-top:18px}
+.rk{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;min-height:44px;border:0;background:none;color:inherit;text-align:left;padding:4px 6px;cursor:pointer}
+.rk:hover,.rk.on{background:color-mix(in srgb,var(--bg) 14%,transparent)}
+.rk .t{height:18px;background:color-mix(in srgb,var(--bg) 22%,transparent)}
+.rk .t i{display:block;height:100%;background:var(--bg)}
+.rk.on .t i{background:var(--red)}
+.rk .v{text-align:right;font-weight:800}
+.dark .mute{color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+.verdict{font-family:Anton,Impact,sans-serif;font-size:clamp(26px,3.4vw,38px);line-height:1.05;margin:14px 0 6px;color:var(--red)}
+@media(max-width:820px){.roul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band dark">
+ <div class="wrap roul">
+  <div>
+   <div class="wheel"><div class="pin"></div><svg viewBox="0 0 600 600"><g id="wheelg"></g><circle cx="300" cy="300" r="46" fill="#e10600"/><text x="300" y="312" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="34" fill="#fff">RC</text></svg></div>
+   <p style="text-align:center;margin-top:16px"><button class="btn red" id="spin">Girar a roleta do destino</button></p>
+  </div>
+  <div>
+   <h2>Do mais barato ao mais caro</h2>
+   <p class="mute">Gasto diário por pessoa em dólar (hospedagem, comida, transporte local e passeios), sem as passagens. Toque num país para escolher.</p>
+   <div class="rank" id="rank"></div>
+   <p class="verdict" id="verdict"></p>
+   <p class="mute" style="font-size:13px">Estimativas do clube a partir de guias de 2026: Bolívia, Paraguai e Peru ficam no fundo da tabela; Chile e Uruguai no topo. Passagens são médias de ida e volta saindo de Fortaleza, Buenos Aires e Santa Cruz de la Sierra (Viru Viru, o maior aeroporto da Bolívia) e mudam toda semana.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.box{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px)}
+form.dep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+form.dep .full{grid-column:1/-1}
+.log{border-top:3px solid var(--line)}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto 44px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--soft)}
+.row .x{width:44px;height:44px;border:0;background:none;cursor:pointer;font-size:20px;color:var(--mute)}
+.row .x:hover{color:var(--red)}
+.empty{padding:26px 0;color:var(--mute)}
+.champ{display:flex;gap:14px;align-items:center;padding:14px 16px;background:var(--red);color:#fff;margin-bottom:16px}
+.champ .big{font-size:34px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+textarea{width:100%;min-height:90px;font:14px/1.4 ui-monospace,Menlo,monospace;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;overflow-wrap:anywhere}
+.note{font-size:14px;min-height:1.5em;margin-top:8px;color:var(--red);font-weight:600}
+@media(max-width:820px){.box{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){form.dep{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:4.6em minmax(0,1fr) auto 44px;font-size:14px}}
+</style>
+<section class="band">
+ <div class="wrap box">
+  <div>
+   <h2>A caixinha</h2>
+   <p class="mute">Cada um guarda no próprio cofrinho e registra aqui. O ringue enche junto.</p>
+   <form class="dep" id="dep">
+    <label class="field">Quem guardou<select id="who"></select></label>
+    <label class="field">Data<input id="when" type="date"></label>
+    <label class="field">Valor<input id="amt" type="number" min="1" step="0.01" inputmode="decimal" placeholder="200"></label>
+    <label class="field">Moeda<select id="cur"><option value="BRL">Reais</option><option value="USD">Dólares</option></select></label>
+    <button class="btn red full" type="submit">Registrar depósito</button>
+   </form>
+   <div class="tools">
+    <button class="btn" id="copy" type="button">Copiar placar pro WhatsApp</button>
+    <button class="btn" id="undo" type="button">Desfazer</button>
+   </div>
+   <p class="note" id="note" aria-live="polite"></p>
+  </div>
+  <div>
+   <div class="champ" id="champ"></div>
+   <div class="log" id="log"></div>
+   <details style="margin-top:18px">
+    <summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">Levar o placar pra outro celular</summary>
+    <p class="mute" style="font-size:14px">Copie o código, mande no grupo e cole no outro aparelho.</p>
+    <textarea id="code" aria-label="Código do placar"></textarea>
+    <div class="tools"><button class="btn" id="cpcode" type="button">Copiar código</button><button class="btn" id="load" type="button">Carregar código colado</button></div>
+   </details>
+  </div>
+ </div>
+</section>
+
+<style>
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--line);margin-top:22px}
+.app{padding:18px;border-left:2px solid var(--line)}
+.app:first-child{border-left:0}
+.app h4{margin:0 0 4px;font-size:20px}
+.app .tag{display:inline-block;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:2px 8px;margin-bottom:10px}
+.app.pick .tag{background:var(--red);color:#fff}
+.app p{font-size:15px}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px;margin-top:22px;padding:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;font-size:17px}
+.rules li::before{content:counter(r);font-family:Anton,Impact,sans-serif;font-size:30px;line-height:1;color:var(--red)}
+@media(max-width:820px){.apps{grid-template-columns:minmax(0,1fr)}.app{border-left:0;border-top:2px solid var(--line)}.app:first-child{border-top:0}.rules{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="background:var(--soft)">
+ <div class="wrap">
+  <h2>Onde o dinheiro mora de verdade</h2>
+  <p class="mute" style="max-width:64ch">Nenhum app junta dinheiro de Bolívia, Argentina e Brasil numa conta só sem dor de cabeça. O jeito limpo: cada um no seu cofrinho rendendo, o placar aqui, e um app de dividir contas durante a viagem.</p>
+  <div class="apps">
+   <div class="app pick"><span class="tag">Pra guardar</span><h4>Mercado Pago Cofrinhos</h4><p>Cofrinhos com nome e meta, rendendo acima da poupança, sem taxa de manutenção. Tem Mercado Pago no Brasil e na Argentina, então três de vocês podem usar o mesmo app.</p></div>
+   <div class="app"><span class="tag">Alternativa</span><h4>Nubank Caixinhas</h4><p>Se você e o Thiago já são Nubank, uma Caixinha chamada "Rumble Club" resolve. Dinheiro separado do dia a dia, com resgate quando precisar.</p></div>
+   <div class="app"><span class="tag">Na viagem</span><h4>Revolut Contas de Grupo</h4><p>Registra quem pagou o quê e quem deve quanto. Quem não tem Revolut entra pelo site groupbills.revolut.com, bom pro Brasileiro e pro Argentino.</p></div>
+  </div>
+  <h2 style="margin-top:44px">Regras do Rumble Club</h2>
+  <ol class="rules">
+   <li>Todo mundo deposita antes do dia 10. Round sem depósito é round perdido.</li>
+   <li>Quem fechar o mês com o maior % da própria meta é o campeão do round e escolhe o primeiro rolê da viagem.</li>
+   <li>Quem zerar um round paga a primeira rodada no destino.</li>
+   <li>A roleta decide, mas o clube pode pedir revanche uma vez.</li>
+   <li>Ninguém mexe no cofrinho do clube pra outra coisa. Nem promoção de tênis.</li>
+   <li>Compra de passagem só quando os quatro tiverem a parte do voo guardada.</li>
+  </ol>
+ </div>
+</section>
+
+<footer class="band dark">
+ <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end">
+  <p class="big" style="font-size:clamp(34px,6vw,64px);margin:0">Rumble Club</p>
+  <p class="mute" style="margin:0;font-size:14px">marcosamirati.com/theclub · valores estimados, confira passagens antes de comprar</p>
+ </div>
+</footer>
+
+<script type="application/json" id="state">{"dest":"peru","style":"m","days":12,"date":"2027-07-10","res":0.15,"fx":5.55,"deps":[]}</script>
+<script id="app">
+{
+const TEMPLATE = (() => { const r = document.documentElement.cloneNode(true); [...r.attributes].forEach(a => { if (a.name !== 'lang') r.removeAttribute(a.name); }); r.querySelectorAll('script').forEach(s => { if (s.id !== 'state' && s.id !== 'app') s.remove(); }); return '<!DOCTYPE html>\n' + r.outerHTML; })();
+const F = [
+ {id:'bra',name:'Brasileiro',nick:'O Andino',from:'BO',city:'Santa Cruz (BO)'},
+ {id:'arg',name:'Argentino',nick:'El Porteño',from:'BUE',city:'Buenos Aires'},
+ {id:'thi',name:'Thiago',nick:'O Cearense',from:'FOR',city:'Fortaleza'},
+ {id:'ami',name:'Amirati',nick:'O Designer',from:'FOR',city:'Fortaleza'}
+];
+const C = [
+ {id:'bolivia',n:'Bolívia',hub:'La Paz + Uyuni',m:35,c:65,f:{FOR:650,BO:60,BUE:320}},
+ {id:'paraguai',n:'Paraguai',hub:'Assunção',m:38,c:70,f:{FOR:480,BO:250,BUE:200}},
+ {id:'peru',n:'Peru',hub:'Cusco + Lima',m:45,c:85,f:{FOR:560,BO:300,BUE:380}},
+ {id:'equador',n:'Equador',hub:'Quito + Baños',m:45,c:80,f:{FOR:720,BO:420,BUE:480}},
+ {id:'colombia',n:'Colômbia',hub:'Cartagena + Medellín',m:45,c:85,f:{FOR:700,BO:450,BUE:480}},
+ {id:'argentina',n:'Argentina',hub:'Bariloche + Mendoza',m:55,c:95,f:{FOR:430,BO:300,BUE:120}},
+ {id:'brasil',n:'Brasil',hub:'Rio + Ilha Grande',m:60,c:100,f:{FOR:200,BO:450,BUE:380}},
+ {id:'uruguai',n:'Uruguai',hub:'Montevidéu + Punta',m:75,c:120,f:{FOR:480,BO:380,BUE:90}},
+ {id:'chile',n:'Chile',hub:'Santiago + Atacama',m:80,c:130,f:{FOR:420,BO:330,BUE:220}}
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S;
+try { S = JSON.parse($('state').textContent); } catch(e) { S = {dest:'peru',style:'m',days:12,date:'2027-07-10',res:0.15,fx:5.55,deps:[]}; }
+try { const l = localStorage.getItem('rumbleclub'); if (l) { const L = JSON.parse(l); if ((L.t||0) > (S.t||0)) S = L; } } catch(e) {}
+let hist = [];
+let art = null;
+const brl = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+const usd = v => 'US$ ' + Math.round(v).toLocaleString('pt-BR');
+const today = () => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const parseD = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const dest = () => C.find(c => c.id === S.dest) || C[2];
+const months = () => { const a = new Date(), b = parseD(S.date); const m = (b.getFullYear()-a.getFullYear())*12 + (b.getMonth()-a.getMonth()) + (b.getDate()>=a.getDate()?0:-1); return Math.max(1, m); };
+const target = f => { const d = dest(); const daily = S.style === 'c' ? d.c : d.m; return (d.f[f.from] + S.days*daily) * (1+Number(S.res)); };
+const saved = f => S.deps.filter(x => x.who === f.id).reduce((a,x) => a + (x.cur === 'USD' ? x.v : x.v / S.fx), 0);
+
+function render(){
+ const d = dest(), mo = months();
+ const ms = parseD(S.date) - new Date();
+ const days = Math.max(0, Math.ceil(ms/864e5));
+ $('count').innerHTML = [[days,'dias'],[mo,'rounds'],[esc(d.n),'destino']].map(([a,b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('');
+ let gT = 0, gS = 0;
+ $('fighters').innerHTML = F.map(f => {
+  const t = target(f), s = saved(f); gT += t; gS += s;
+  const p = Math.min(100, s/t*100);
+  return `<div class="ft"><div><b>${f.name}</b> <small>${f.nick} · sai de ${f.city}</small></div><div class="m num">${brl(t*S.fx/mo)}<small style="display:block;font-family:Archivo;font-size:13px">por mês</small></div><small>Passagem ${usd(d.f[f.from])} · total ${usd(t)} (${brl(t*S.fx)}) · guardado ${p.toFixed(0)}%</small><div class="bar"><i style="width:${p}%"></i></div></div>`;
+ }).join('');
+ $('goal').textContent = brl(gT*S.fx);
+ drawRing(gT, gS);
+ const key = S.style === 'c' ? 'c' : 'm';
+ const sorted = [...C].sort((a,b) => a[key]-b[key]);
+ const max = sorted[sorted.length-1][key];
+ $('rank').innerHTML = sorted.map(c => `<button class="rk${c.id===S.dest?' on':''}" data-id="${c.id}" type="button"><span><b>${c.n}</b></span><span class="t"><i style="width:${c[key]/max*100}%"></i></span><span class="v num">US$ ${c[key]}/dia</span></button>`).join('');
+ const per = target(F[3]);
+ $('verdict').textContent = `${d.n}: ${d.hub}. ${S.days} dias saem por volta de ${brl(per*S.fx)} pra quem sai de Fortaleza.`;
+ $('dest').value = S.dest; $('style').value = S.style; $('days').value = S.days; $('date').value = S.date; $('res').value = String(S.res); $('fx').value = S.fx;
+ renderLog(mo);
+ $('code').value = 'RC1:' + btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+}
+
+function renderLog(mo){
+ const list = [...S.deps].sort((a,b) => b.d.localeCompare(a.d));
+ $('log').innerHTML = list.length ? list.map(x => { const f = F.find(y => y.id === x.who) || F[0]; return `<div class="row"><span class="num mute">${esc(x.d.split('-').reverse().slice(0,2).join('/'))}</span><b>${esc(f.name)}</b><span class="num">${x.cur==='USD'?usd(x.v):brl(x.v)}</span><button class="x" type="button" data-del="${esc(x.id)}" aria-label="Apagar depósito">×</button></div>`; }).join('') : '<p class="empty">Nenhum depósito ainda. O sino do round 1 já tocou: quem abre o placar?</p>';
+ const now = today().slice(0,7);
+ const score = F.map(f => { const t = target(f)/mo; const s = S.deps.filter(x => x.who===f.id && x.d.slice(0,7)===now).reduce((a,x) => a + (x.cur==='USD'?x.v:x.v/S.fx), 0); return {f, p: s/t*100}; }).sort((a,b) => b.p-a.p);
+ $('champ').innerHTML = score[0].p > 0 ? `<span class="big">${score[0].p.toFixed(0)}%</span><span><b>${esc(score[0].f.name)}</b> lidera o round deste mês, contando a meta mensal de cada um.</span>` : `<span class="big">R1</span><span>Round deste mês em aberto. O primeiro depósito leva o cinturão provisório.</span>`;
+}
+
+function drawRing(gT, gS){
+ const svg = $('ringsvg');
+ const pct = gT ? Math.min(100, gS/gT*100) : 0;
+ const corners = [[70,70,'start',-1],[530,70,'end',-1],[70,530,'start',1],[530,530,'end',1]];
+ const fill = 224 * pct/100;
+ let h = `<rect x="40" y="40" width="520" height="520" fill="var(--mat)" stroke="var(--line)" stroke-width="4"/>`;
+ [70,92,114].forEach((o,i) => { h += `<rect x="${o}" y="${o}" width="${600-2*o}" height="${600-2*o}" fill="none" stroke="${i===1?'#e10600':'var(--line)'}" stroke-width="3"/>`; });
+ h += `<circle cx="300" cy="300" r="112" fill="var(--bg)" stroke="var(--line)" stroke-width="3"/>`;
+ h += `<clipPath id="cc"><circle cx="300" cy="300" r="109"/></clipPath><rect x="188" y="${412-fill}" width="224" height="${fill}" fill="#e10600" clip-path="url(#cc)"/>`;
+ h += `<text x="300" y="300" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="64" fill="var(--ink)" style="paint-order:stroke;stroke:var(--bg);stroke-width:6px">${pct.toFixed(0)}%</text>`;
+ h += `<text x="300" y="336" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px">${brl(gS*S.fx)} de ${brl(gT*S.fx)}</text>`;
+ F.forEach((f,i) => {
+  const [x,y,a,dir] = corners[i];
+  const p = Math.min(1, saved(f)/target(f));
+  h += `<rect x="${x-16}" y="${y-16}" width="32" height="32" fill="${i%2?'var(--ink)':'#e10600'}"/>`;
+  const ty = dir < 0 ? 160 : 412, tx = a==='start' ? 132 : 468;
+  h += `<text x="${tx}" y="${ty}" text-anchor="${a}" font-family="Anton,Impact,sans-serif" font-size="30" fill="var(--ink)" style="paint-order:stroke;stroke:var(--mat);stroke-width:6px">${esc(f.name)}</text>`;
+  h += `<text x="${tx}" y="${ty+24}" text-anchor="${a}" font-size="17" fill="var(--ink)" style="paint-order:stroke;stroke:var(--mat);stroke-width:5px">${esc(f.city)} · ${(p*100).toFixed(0)}%</text>`;
+  const bx = a==='start' ? tx : tx-110;
+  h += `<rect x="${bx}" y="${ty+34}" width="110" height="8" fill="var(--soft)" stroke="var(--line)" stroke-width="1"/><rect x="${a==='start'?bx:bx+110-110*p}" y="${ty+34}" width="${110*p}" height="8" fill="#e10600"/>`;
+ });
+ svg.innerHTML = h;
+}
+
+function drawWheel(){
+ const n = C.length, r = 280, cx = 300, cy = 300;
+ let h = '';
+ C.forEach((c,i) => {
+  const a0 = (i/n)*2*Math.PI - Math.PI/2, a1 = ((i+1)/n)*2*Math.PI - Math.PI/2;
+  const x0 = cx + r*Math.cos(a0), y0 = cy + r*Math.sin(a0), x1 = cx + r*Math.cos(a1), y1 = cy + r*Math.sin(a1);
+  const fillc = i%3===0 ? '#e10600' : (i%3===1 ? '#f4f4f4' : '#0b0b0b');
+  const ink = i%3===1 ? '#0b0b0b' : '#fff';
+  const am = (a0+a1)/2, deg = am*180/Math.PI;
+  h += `<path d="M${cx},${cy} L${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1} Z" fill="${fillc}" stroke="#f4f4f4" stroke-width="3"/>`;
+  h += `<text x="${cx+170*Math.cos(am)}" y="${cy+170*Math.sin(am)}" transform="rotate(${deg} ${cx+170*Math.cos(am)} ${cy+170*Math.sin(am)})" text-anchor="middle" dominant-baseline="middle" font-family="Anton,Impact,sans-serif" font-size="30" fill="${ink}">${esc(c.n)}</text>`;
+ });
+ $('wheelg').innerHTML = h;
+}
+
+let spinDeg = 0;
+$('spin').addEventListener('click', () => {
+ const n = C.length, i = Math.floor(Math.random()*n);
+ const center = (i+0.5)/n*360;
+ spinDeg += 360*5 + ((360 - center - (spinDeg % 360)) % 360 + 360) % 360;
+ $('wheelg').style.transform = `rotate(${spinDeg}deg)`;
+ $('spin').disabled = true;
+ setTimeout(() => { $('spin').disabled = false; set({dest: C[i].id}); note(`A roleta falou: ${C[i].n}!`); }, 4300);
+});
+
+function note(t){ $('note').textContent = t; }
+let pubT = null;
+function save(){
+ S.t = Date.now();
+ try { localStorage.setItem('rumbleclub', JSON.stringify(S)); } catch(e) {}
+ if (!art) return;
+ clearTimeout(pubT);
+ pubT = setTimeout(async () => {
+  try { await art.publish(TEMPLATE.replace(/(<script type="application\/json" id="state">)[\s\S]*?(<\/script>)/, (m,a,b) => a + JSON.stringify(S).replace(/</g,'\\u003c') + b)); }
+  catch(e) { if (e && /not_granted|not_writer/.test(String(e.code||e.message))) note('Você está vendo o placar só para leitura.'); }
+ }, 1200);
+}
+function set(p){ hist.push(JSON.stringify(S)); Object.assign(S, p); save(); render(); }
+
+$('dest').innerHTML = C.map(c => `<option value="${c.id}">${c.n}</option>`).join('');
+$('who').innerHTML = F.map(f => `<option value="${f.id}">${f.name}</option>`).join('');
+$('when').value = today();
+$('dest').addEventListener('change', e => set({dest: e.target.value}));
+$('style').addEventListener('change', e => set({style: e.target.value}));
+$('days').addEventListener('change', e => set({days: Math.min(45, Math.max(3, parseInt(e.target.value)||12))}));
+$('date').addEventListener('change', e => { if (e.target.value) set({date: e.target.value}); });
+$('res').addEventListener('change', e => set({res: Number(e.target.value)}));
+$('fx').addEventListener('change', e => { const v = parseFloat(e.target.value); if (v > 0) set({fx: v}); });
+$('rank').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) set({dest: b.dataset.id}); });
+$('dep').addEventListener('submit', e => {
+ e.preventDefault();
+ const v = parseFloat($('amt').value);
+ if (!(v > 0)) { note('Coloca um valor maior que zero.'); return; }
+ const f = F.find(x => x.id === $('who').value);
+ set({deps: [...S.deps, {id: Date.now().toString(36), who: f.id, v, cur: $('cur').value, d: $('when').value || today()}]});
+ $('amt').value = '';
+ note(`${f.name} guardou ${$('cur').value==='USD'?usd(v):brl(v)}. Ding ding!`);
+});
+$('log').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b) { set({deps: S.deps.filter(x => x.id !== b.dataset.del)}); note('Depósito apagado. Dá pra desfazer.'); } });
+$('undo').addEventListener('click', () => { const p = hist.pop(); if (!p) { note('Nada pra desfazer.'); return; } S = JSON.parse(p); save(); render(); note('Desfeito.'); });
+async function copy(t, ok){ try { await navigator.clipboard.writeText(t); note(ok); } catch(e) { note('Não deu pra copiar aqui. Seleciona o texto do código e copia na mão.'); } }
+$('copy').addEventListener('click', () => {
+ const d = dest(), mo = months();
+ const lines = F.map(f => `🥊 ${f.name}: ${(Math.min(1,saved(f)/target(f))*100).toFixed(0)}% · ${brl(target(f)*S.fx/mo)}/mês`);
+ const gT = F.reduce((a,f)=>a+target(f),0), gS = F.reduce((a,f)=>a+saved(f),0);
+ copy(`RUMBLE CLUB vs ${d.n.toUpperCase()}\n${mo} rounds até ${S.date.split('-').reverse().join('/')}\n\n${lines.join('\n')}\n\nCaixinha: ${brl(gS*S.fx)} de ${brl(gT*S.fx)}\nmarcosamirati.com/theclub`, 'Placar copiado. Cola no grupo!');
+});
+$('cpcode').addEventListener('click', () => copy($('code').value, 'Código copiado.'));
+$('load').addEventListener('click', () => {
+ try { const t = $('code').value.trim().replace(/^RC1:/,''); const N = JSON.parse(decodeURIComponent(escape(atob(t)))); if (!Array.isArray(N.deps)) throw 0; hist.push(JSON.stringify(S)); S = N; save(); render(); note('Placar carregado.'); }
+ catch(e) { note('Esse código não parece um placar do Rumble Club.'); }
+});
+
+drawWheel();
+render();
+if (window.claude && window.claude.use) { window.claude.use('artifact').then(a => { art = a; }).catch(() => {}); }
+}
+</script>
+</body>
+</html>
