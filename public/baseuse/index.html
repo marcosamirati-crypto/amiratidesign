@@ -140,8 +140,11 @@ img{display:block;max-width:100%}
 .journey i{flex:1;min-width:14px;height:1px;background:linear-gradient(90deg,var(--green),transparent)}
 .matrix{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:28px}
 .matrix div{border-radius:14px;padding:14px;background:var(--ice);font-size:13px;font-weight:600;color:var(--mute)}
+.matrix.glassy{position:absolute;top:clamp(22px,2.4vw,34px);left:clamp(26px,2.6vw,38px);margin:0;padding:0;width:min(300px,60%)}
+.matrix.glassy div{background:rgba(255,255,255,.12);color:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.16)}
+.matrix.glassy div.on{background:rgba(46,212,122,.22);color:#c9f7dd;border-color:rgba(46,212,122,.5)}
 .matrix div.on{background:rgba(46,212,122,.12);color:var(--green-ink)}
-.bars{display:flex;align-items:flex-end;gap:6px;height:64px;margin-top:30px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:90px;margin-top:30px}
 .bars i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--green),rgba(46,212,122,.15));transform-origin:bottom;transform:scaleY(.1);transition:transform 1.2s var(--ease)}
 .in .bars i{transform:scaleY(1)}
 
@@ -155,7 +158,7 @@ img{display:block;max-width:100%}
 .ch-photo img[hidden]{display:block;opacity:0;transform:scale(1.05)}
 .ch-panel{display:flex;flex-direction:column;gap:20px}
 .tabs{display:inline-flex;align-self:flex-start;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);position:relative}
-.tabs button{position:relative;z-index:1;border:0;background:none;color:rgba(255,255,255,.7);font:600 15px/1 inherit;font-family:inherit;padding:12px 26px;border-radius:999px;cursor:pointer;transition:color .4s}
+.tabs button{position:relative;z-index:1;border:0;background:none;color:rgba(255,255,255,.7);font-family:inherit;font-weight:600;font-size:15px;line-height:1;padding:12px 26px;border-radius:999px;cursor:pointer;transition:color .4s}
 .tabs button[aria-selected="true"]{color:#03150b}
 .tabs .thumb{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--green);transition:transform .6s var(--ease),width .6s var(--ease);box-shadow:0 6px 24px -6px var(--green-glow)}
 .glass{position:relative;flex:1;border-radius:var(--r);padding:clamp(30px,3.2vw,48px);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
@@ -174,7 +177,7 @@ img{display:block;max-width:100%}
 /* ───────── credenciamento ───────── */
 .cred{background:var(--black);text-align:center;padding:clamp(120px,16vw,220px) 0;position:relative;overflow:hidden}
 .cred .glow{top:70%}
-.cred .date-big{font-weight:800;font-size:clamp(70px,15vw,230px);letter-spacing:-.06em;line-height:.85;margin:10px 0 30px}
+.cred .date-big{font-weight:800;font-size:clamp(64px,14vw,220px);letter-spacing:-.035em;line-height:.85;margin:10px 0 30px}
 .cred .lead{margin:22px auto 0;max-width:40ch}
 .cred .hero-cta{justify-content:center}
 .steps{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:46px}
@@ -267,8 +270,8 @@ footer a:hover{color:#fff}
       <div class="cinema-frame" id="cinemaFrame">
         <img src="/baseuse/olhar.webp" alt="" loading="lazy" width="1200" height="1600">
         <div class="cinema-cap">
-          <p class="eyebrow">Programa da imersão</p>
-          <p class="h-l">O que você vai trabalhar.</p>
+          <p class="eyebrow">Imersão presencial</p>
+          <p class="h-l">Nova era das clínicas.</p>
         </div>
       </div>
     </div>
@@ -288,6 +291,7 @@ footer a:hover{color:#fff}
         <article class="card c1 rv">
           <img src="/baseuse/cuidado.webp" alt="" loading="lazy" width="1067" height="1600">
           <span class="num">01</span>
+          <div class="matrix glassy" aria-hidden="true"><div>Técnico</div><div class="on">Empresário</div></div>
           <span class="tag">Gestão</span>
           <h3 class="h-m">Da cadeira à gestão da clínica</h3>
           <p>Use a matriz técnico e empresário para identificar onde você está hoje. Revise prioridades, cultura de vendas e valor percebido à medida que a clínica cresce.</p>
@@ -298,7 +302,6 @@ footer a:hover{color:#fff}
           <span class="tag">Produto</span>
           <h3 class="h-m">Produto carro-chefe e diferenciais</h3>
           <p>Escolha o tratamento pelo qual a clínica quer ser lembrada. Identifique os diferenciais que fazem sentido para o paciente e como comunicá-los.</p>
-          <div class="matrix" aria-hidden="true"><div>Técnico</div><div class="on">Empresário</div></div>
         </article>
 
         <article class="card c3 rv">
