@@ -25,6 +25,8 @@ const config = {
       // Base Future (evento do William Bermejo): /base = celular da plateia, /basefutureadmin = palco/telão.
       { source: "/base", destination: "/base/index.html" },
       { source: "/basefutureadmin", destination: "/basefutureadmin/index.html" },
+      // BASE Use (redesign da página MCA da Base Educação, página única em public/baseuse). Fica em /baseuse e fora do Google.
+      { source: "/baseuse", destination: "/baseuse/index.html" },
     ];
   },
   // Página da MotaSat: o endereço oficial é /motasat. O antigo e a grafia com "o" levam para ele.
@@ -52,6 +54,8 @@ const config = {
       { source: "/base/:path*", headers: noindex },
       { source: "/basefutureadmin", headers: noindex },
       { source: "/basefutureadmin/:path*", headers: noindex },
+      { source: "/baseuse", headers: noindex },
+      { source: "/baseuse/:path*", headers: noindex },
       // o microfone só pode ser pedido por esta página (e nunca por iframes de terceiros)
       { source: "/falelibras", headers: [{ key: "Permissions-Policy", value: "microphone=(self)" }] },
     ];
