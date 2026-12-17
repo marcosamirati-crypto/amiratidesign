@@ -63,7 +63,7 @@ export default function SocialMosaic({ blocks, className = "" }: { blocks: Mosai
                       style={{ flex: `${Math.round((ratios[p.src] ?? DEFAULT_RATIO) * 1000)} 1 0%` }}
                       aria-label={`Ver projeto ${p.title}`}
                     >
-                      <div className="card-img mono overflow-hidden bg-surface-2" style={{ aspectRatio: String(ratios[p.src] ?? DEFAULT_RATIO) }}>
+                      <div className="card-img overflow-hidden bg-surface-2" style={{ aspectRatio: String(ratios[p.src] ?? DEFAULT_RATIO) }}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={p.src}

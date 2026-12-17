@@ -119,7 +119,7 @@ body {
   -webkit-mask: url("/mad/mad-logo.png") center / contain no-repeat;
   mask: url("/mad/mad-logo.png") center / contain no-repeat;
 }
-/* trabalhos em P&B; a cor aparece ao passar o mouse */
+/* fotografias em P&B; a cor aparece ao passar o mouse */
 .mono img,
 .card-img.mono img {
   filter: grayscale(1) contrast(1.08);

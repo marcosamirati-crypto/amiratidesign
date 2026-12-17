@@ -57,7 +57,7 @@ export default function SocialShowcase({ projects }: { projects: Project[] }) {
                   className="card block min-w-0 flex-1"
                   aria-label={`Ver projeto ${project.title}`}
                 >
-                  <div className="card-img mono overflow-hidden bg-surface-2">
+                  <div className="card-img overflow-hidden bg-surface-2">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={src} alt={`Post de ${project.title}`} className="block w-full" loading="lazy" />
                   </div>
