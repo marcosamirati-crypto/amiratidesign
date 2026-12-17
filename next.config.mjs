@@ -10,6 +10,7 @@ const config = {
   // Survival or Dice, o RPG do Zito (app estático em public/zito + rotas /api/zito). Fica em /zito e fora do Google.
   // Rumble Club (caixinha da viagem pela América do Sul, página única em public/theclub). Fica em /theclub e fora do Google.
   // Fale Libras (app estático em public/falelibras, gerado por falelibras-src/). Fica em /falelibras e fora do Google.
+  // Em alto e bom tom (gerador de peças do trabalho final sobre Gilmar de Carvalho, página única em public/altoebomtom). Fica em /altoebomtom e fora do Google.
   async rewrites() {
     return [
       { source: "/osipova", destination: "/osipova/index.html" },
@@ -27,6 +28,7 @@ const config = {
       { source: "/basefutureadmin", destination: "/basefutureadmin/index.html" },
       // BASE Use (redesign da página MCA da Base Educação, página única em public/baseuse). Fica em /baseuse e fora do Google.
       { source: "/baseuse", destination: "/baseuse/index.html" },
+      { source: "/altoebomtom", destination: "/altoebomtom/index.html" },
     ];
   },
   // Página da MotaSat: o endereço oficial é /motasat. O antigo e a grafia com "o" levam para ele.
@@ -56,6 +58,8 @@ const config = {
       { source: "/basefutureadmin/:path*", headers: noindex },
       { source: "/baseuse", headers: noindex },
       { source: "/baseuse/:path*", headers: noindex },
+      { source: "/altoebomtom", headers: noindex },
+      { source: "/altoebomtom/:path*", headers: noindex },
       // o microfone só pode ser pedido por esta página (e nunca por iframes de terceiros)
       { source: "/falelibras", headers: [{ key: "Permissions-Policy", value: "microphone=(self)" }] },
     ];
