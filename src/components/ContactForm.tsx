@@ -37,7 +37,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={pending}
-          className="btn rounded-full border border-fg px-6 py-3 text-sm font-medium hover:bg-accent hover:border-accent hover:text-on-accent disabled:opacity-50"
+          className="btn lc border border-fg px-6 py-3 text-sm font-medium hover:bg-accent hover:border-accent hover:text-on-accent disabled:opacity-50"
         >
           {pending ? "Enviando…" : "Enviar mensagem"}
         </button>

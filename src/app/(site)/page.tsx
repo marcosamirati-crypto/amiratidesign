@@ -11,7 +11,7 @@ import { getPublishedProjects } from "@/lib/data";
 
 export const revalidate = 60;
 
-const label = "mb-8 text-sm text-muted";
+const label = "lc mb-8 text-sm text-muted";
 
 /**
  * Três âncoras: TRABALHOS (identidades em duas colunas, posts e fotografia), SOBRE (quem sou, experiência,

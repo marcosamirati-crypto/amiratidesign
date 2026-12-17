@@ -8,7 +8,7 @@ export default function Contact() {
     <section id="contato" className="scroll-mt-16 border-t border-line py-24 md:py-40">
       <div className="container-x grid gap-16 md:grid-cols-2">
         <Reveal>
-          <p className="mb-6 text-sm text-muted">/ Contato</p>
+          <p className="lc mb-6 text-sm text-muted">/ Contato</p>
           <h2 className="display text-5xl md:text-7xl">
             Vamos fazer sua marca ser lembrada?
           </h2>
@@ -16,7 +16,7 @@ export default function Contact() {
             href={site.whatsapp}
             target="_blank"
             rel="noreferrer"
-            className="btn mt-10 inline-block rounded-full bg-accent px-8 py-4 text-base font-medium text-on-accent"
+            className="btn lc mt-10 inline-block bg-accent px-8 py-4 text-base font-medium text-on-accent"
           >
             Falar no WhatsApp
           </a>

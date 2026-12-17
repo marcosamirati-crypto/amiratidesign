@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["/capa-vermelha.webp"] },
 };
 
-export const viewport: Viewport = { themeColor: "#151314" };
+export const viewport: Viewport = { themeColor: "#0b0b0b" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -12,6 +12,9 @@ export default function Header() {
   return (
     <header data-no-glow className="nav-pill-wrap">
       <nav aria-label="Principal" className="nav-pill">
+        <Link href="/" className="nav-logo" aria-label="mad, início">
+          <span className="mad-logo" aria-hidden />
+        </Link>
         {nav.map((n) => (
           <Link key={n.href} href={n.href} className="nav-link">
             {n.label}

@@ -73,7 +73,7 @@ export default async function ProjectPage({ params }: Props) {
                 href={project.external_url}
                 target="_blank"
                 rel="noreferrer"
-                className="btn mt-8 inline-block rounded-full border border-fg px-6 py-3 text-sm font-medium hover:border-accent hover:bg-accent hover:text-on-accent"
+                className="btn lc mt-8 inline-block border border-fg px-6 py-3 text-sm font-medium hover:border-accent hover:bg-accent hover:text-on-accent"
               >
                 Ver projeto online ↗
               </a>
@@ -107,7 +107,7 @@ export default async function ProjectPage({ params }: Props) {
       {related.length > 0 && (
         <section className="border-t border-line py-24 md:py-32">
           <div className="container-x">
-            <Reveal><p className="mb-10 text-sm text-muted">/ Outros projetos</p></Reveal>
+            <Reveal><p className="lc mb-10 text-sm text-muted">/ Outros projetos</p></Reveal>
             <div className="grid gap-x-6 gap-y-12 md:grid-cols-3">
               {related.map((p, i) => (
                 <Reveal key={p.id} delay={i * 60}><ProjectCard project={p} /></Reveal>

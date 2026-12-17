@@ -40,6 +40,21 @@ export default function Hero() {
           </svg>
         </a>
       </div>
+
+      {/* legendas editoriais da MAD nos cantos */}
+      <p className="hero-caption hero-caption-tr" aria-hidden>
+        marcos amirati designer
+        <br />
+        brand design &amp; direção de arte
+      </p>
+      <div className="hero-caption hero-caption-br" aria-hidden>
+        <span>
+          design for people
+          <br />
+          for who? for people of fortaleza.
+        </span>
+        <span className="mad-logo" />
+      </div>
     </section>
   );
 }

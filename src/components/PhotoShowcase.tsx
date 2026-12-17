@@ -23,7 +23,7 @@ export default function PhotoShowcase({ projects }: { projects: Project[] }) {
           <h2 className="display text-[clamp(2.6rem,7vw,7.5rem)] md:col-span-8">{fotografia.title}</h2>
           <div className="grid gap-6 md:col-span-3 md:col-start-10 md:self-end">
             <p className="aside max-w-xs text-[1.1rem] text-muted">{fotografia.aside}</p>
-            <Link href="/fotografia" className="btn inline-flex w-fit items-center gap-2 border-b border-fg pb-1 text-[1.05rem] font-medium">
+            <Link href="/fotografia" className="btn lc inline-flex w-fit items-center gap-2 border-b border-fg pb-1 text-[1.05rem] font-medium">
               Ver o portfólio de fotografia <span aria-hidden>→</span>
             </Link>
           </div>
@@ -34,7 +34,7 @@ export default function PhotoShowcase({ projects }: { projects: Project[] }) {
             {photos.map(({ src, project }, i) => (
               <Reveal key={src + i} delay={(i % 3) * 50}>
                 <Link href={`/projetos/${project.slug}`} className="card block" aria-label={`Ver fotografias: ${project.title}`}>
-                  <div className="card-img overflow-hidden bg-surface-2">
+                  <div className="card-img mono overflow-hidden bg-surface-2">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={src} alt={`Fotografia — ${project.title}`} className="block w-full" loading="lazy" />
                   </div>
@@ -47,7 +47,7 @@ export default function PhotoShowcase({ projects }: { projects: Project[] }) {
             {capa.map((f, i) => (
               <Reveal key={f.id} delay={i * 60} className={i === 0 ? "md:col-span-5" : i === 1 ? "md:col-span-3" : "md:col-span-4"}>
                 <Link href="/fotografia" className="card block" aria-label={`Abrir o portfólio de fotografia: ${f.title}`}>
-                  <div className="card-img overflow-hidden" style={{ background: f.color }}>
+                  <div className="card-img mono overflow-hidden" style={{ background: f.color }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={`/fotografia/${f.id}-960.webp`}

@@ -1,7 +1,7 @@
 import Reveal from "@/components/Reveal";
 import { audience, deliverables, services, steps } from "@/content/site";
 
-const label = "mb-8 text-sm text-muted";
+const label = "lc mb-8 text-sm text-muted";
 
 /** Como eu trabalho: parte da seção SOBRE (serviços, entregáveis, processo e para quem é). */
 export default function SobreMais() {
@@ -14,19 +14,19 @@ export default function SobreMais() {
           <div className="grid gap-px overflow-hidden border border-line bg-line md:grid-cols-2">
             {services.map((s, i) => (
               <Reveal key={s.title} delay={i * 60} className="bg-bg p-8 md:p-12">
-                <h3 className="text-3xl font-medium tracking-tight md:text-4xl">{s.title}</h3>
+                <h3 className="lc text-3xl font-semibold tracking-tight md:text-4xl">{s.title}</h3>
                 <p className="mt-4 max-w-md text-muted">{s.line}</p>
                 {s.tiers.length > 0 ? (
                   <ul className="mt-10 divide-y divide-line border-y border-line">
                     {s.tiers.map((t) => (
                       <li key={t.name} className="flex flex-col gap-1 py-4 md:flex-row md:gap-8">
-                        <span className="w-20 shrink-0 font-medium">{t.name}</span>
+                        <span className="lc w-20 shrink-0 font-semibold">{t.name}</span>
                         <span className="text-muted">{t.line}</span>
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  <p className="mt-10 inline-block rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-on-accent">
+                  <p className="mt-10 lc inline-block bg-accent px-4 py-1.5 text-sm font-medium text-on-accent">
                     Preço por peça
                   </p>
                 )}
@@ -45,14 +45,14 @@ export default function SobreMais() {
               <Reveal key={d.title} delay={(i % 3) * 60} className="flex flex-col bg-bg p-8">
                 <div className="flex items-center justify-between text-sm text-muted">
                   <span>/{String(i + 1).padStart(2, "0")}</span>
-                  <span className="rounded-full bg-accent px-3 py-1 text-xs font-medium text-on-accent">{d.tag}</span>
+                  <span className="lc bg-accent px-3 py-1 text-xs font-medium text-on-accent">{d.tag}</span>
                 </div>
-                <h3 className="mt-10 text-2xl font-medium tracking-tight">{d.title}</h3>
+                <h3 className="lc mt-10 text-2xl font-semibold tracking-tight">{d.title}</h3>
                 <p className="mt-2 text-muted">{d.line}</p>
                 <ul className="mt-6 space-y-2 border-t border-line pt-6 text-sm">
                   {d.items.map((it) => (
                     <li key={it} className="flex gap-3">
-                      <span aria-hidden className="mt-2 size-1 shrink-0 rounded-full bg-accent" />
+                      <span aria-hidden className="mt-2 size-1.5 shrink-0 bg-accent" />
                       {it}
                     </li>
                   ))}
@@ -71,7 +71,7 @@ export default function SobreMais() {
             {steps.map((s, i) => (
               <Reveal as="li" key={s.title} delay={i * 60} className="border-t border-fg pt-5">
                 <span className="text-sm text-muted">0{i + 1}</span>
-                <h3 className="mt-6 text-2xl font-medium tracking-tight">{s.title}</h3>
+                <h3 className="lc mt-6 text-2xl font-semibold tracking-tight">{s.title}</h3>
                 <p className="mt-2 text-muted">{s.line}</p>
               </Reveal>
             ))}
