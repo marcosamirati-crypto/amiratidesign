@@ -31,7 +31,7 @@ export default function SocialShowcase({ projects }: { projects: Project[] }) {
   if (blocks.length === 0) return null;
 
   return (
-    <section className="border-t border-line py-24 md:py-40">
+    <section data-nav-dark className="sec-dark py-24 md:py-40">
       <div className="container-x">
       <div className="mb-16 grid gap-8 md:mb-24 md:grid-cols-12">
         <h2 className="display text-[clamp(2.6rem,7vw,7.5rem)] md:col-span-8">{feed.title}</h2>

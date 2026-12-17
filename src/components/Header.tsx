@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { site } from "@/content/site";
 
 const nav = [
   { href: "/#trabalhos", label: "Trabalhos" },
@@ -7,20 +8,25 @@ const nav = [
   { href: "/#contato", label: "Contato" },
 ];
 
-/** Âncoras da página e o portfólio de fotografia, em uma pílula de branco translúcido, fixa no topo. */
+/** Barra fina e translúcida no topo (como a da Apple): logo mad à esquerda, âncoras e o WhatsApp à direita. */
 export default function Header() {
   return (
-    <header data-no-glow className="nav-pill-wrap">
-      <nav aria-label="Principal" className="nav-pill">
-        <Link href="/" className="nav-logo" aria-label="mad, início">
+    <header data-no-glow className="gnav">
+      <div className="container-x gnav-in">
+        <Link href="/" className="gnav-logo" aria-label="mad, início">
           <span className="mad-logo" aria-hidden />
         </Link>
-        {nav.map((n) => (
-          <Link key={n.href} href={n.href} className="nav-link">
-            {n.label}
-          </Link>
-        ))}
-      </nav>
+        <nav aria-label="Principal" className="gnav-links">
+          {nav.map((n) => (
+            <Link key={n.href} href={n.href}>
+              {n.label}
+            </Link>
+          ))}
+          <a href={site.whatsapp} target="_blank" rel="noreferrer" className="gnav-cta">
+            orçamento
+          </a>
+        </nav>
+      </div>
     </header>
   );
 }

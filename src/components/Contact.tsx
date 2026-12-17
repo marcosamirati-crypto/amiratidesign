@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 /** Seção de contato reutilizável (home + páginas de projeto). */
 export default function Contact() {
   return (
-    <section id="contato" className="scroll-mt-16 border-t border-line py-24 md:py-40">
+    <section id="contato" data-nav-dark className="sec-dark scroll-mt-12 py-24 md:py-40">
       <div className="container-x grid gap-16 md:grid-cols-2">
         <Reveal>
           <p className="lc mb-6 text-sm text-muted">/ Contato</p>

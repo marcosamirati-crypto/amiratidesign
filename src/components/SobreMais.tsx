@@ -80,7 +80,7 @@ export default function SobreMais() {
       </section>
 
       {/* Para quem é */}
-      <section className="border-t border-line py-24 md:py-40">
+      <section data-nav-dark className="sec-dark py-24 md:py-40">
         <div className="container-x grid gap-12 md:grid-cols-12">
           <Reveal className="md:col-span-3"><p className={label}>/ {audience.title}</p></Reveal>
           <Reveal className="md:col-span-9" delay={60}>

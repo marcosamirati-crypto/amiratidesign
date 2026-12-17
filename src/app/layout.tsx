@@ -24,16 +24,16 @@ export const metadata: Metadata = {
     title: "Portfólio do Amirati",
     description: site.description,
     locale: "pt_BR",
-    images: [{ url: "/capa-vermelha.webp", width: 1920, height: 1080, alt: "Portfólio do Amirati" }],
+    images: [{ url: "/mad/kv/og.jpg", width: 1200, height: 630, alt: "mad · design for people" }],
   },
-  twitter: { card: "summary_large_image", images: ["/capa-vermelha.webp"] },
+  twitter: { card: "summary_large_image", images: ["/mad/kv/og.jpg"] },
 };
 
-export const viewport: Viewport = { themeColor: "#0b0b0b" };
+export const viewport: Viewport = { themeColor: "#ececea" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" data-theme="dark" className={stack.variable} suppressHydrationWarning>
+    <html lang="pt-BR" data-theme="light" className={stack.variable} suppressHydrationWarning>
       <head>
         {/* sinaliza JS ativo antes da pintura: as animações de entrada só "escondem" conteúdo quando há JS */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

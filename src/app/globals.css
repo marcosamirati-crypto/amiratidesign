@@ -37,10 +37,10 @@
 }
 
 :root[data-theme="light"] {
-  --bg: #f4f4f2;
-  --surface: #ebebe8;
-  --surface-2: #dededb;
-  --border: rgb(0 0 0 / 0.14);
+  --bg: #ececea;
+  --surface: #f6f6f4;
+  --surface-2: #dcdcda;
+  --border: rgb(0 0 0 / 0.12);
   --fg: #0b0b0b;
   --muted: #5d5d5a;
   --accent: #0b0b0b;
@@ -646,9 +646,9 @@ html.site-cursor .cursor-ring[data-down] {
   height: 3.5rem;
   padding: 0 1rem;
   border-radius: 0;
-  background: #f4f4f2;
-  color: #0b0b0b;
-  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35), inset 0 0 0 1px rgb(0 0 0 / 0.12);
+  background: #0b0b0b;
+  color: #f4f4f2;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25), inset 0 0 0 1px rgb(255 255 255 / 0.12);
   animation: fab-in 0.8s var(--ease-out) 1.4s both;
   transition: transform 0.2s var(--ease-out);
 }
