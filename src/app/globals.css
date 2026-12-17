@@ -119,17 +119,11 @@ body {
   -webkit-mask: url("/mad/mad-logo.png") center / contain no-repeat;
   mask: url("/mad/mad-logo.png") center / contain no-repeat;
 }
-/* fotografias em P&B; a cor aparece ao passar o mouse */
+/* fotografias sempre em P&B (posts e identidades ficam com as cores originais) */
 .mono img,
 .card-img.mono img {
   filter: grayscale(1) contrast(1.08);
   transition: filter 0.6s var(--ease-out), transform 0.6s var(--ease-out);
-}
-@media (hover: hover) and (pointer: fine) {
-  .mono:hover img,
-  .card:hover .card-img.mono img {
-    filter: none;
-  }
 }
 .mono-fixed {
   filter: grayscale(1) contrast(1.12);
