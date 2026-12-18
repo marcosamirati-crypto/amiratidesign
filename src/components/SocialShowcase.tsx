@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Reveal from "./Reveal";
 import SocialMosaic from "./SocialMosaic";
+import SectionHead from "./mad/SectionHead";
 import { feed } from "@/content/site";
 import type { Project } from "@/lib/types";
 
@@ -31,12 +32,13 @@ export default function SocialShowcase({ projects }: { projects: Project[] }) {
   if (blocks.length === 0) return null;
 
   return (
-    <section data-nav-dark className="sec-dark py-24 md:py-40">
+    <section id="feed" data-nav-dark className="sec-dark scroll-mt-12 pb-24 md:pb-40">
       <div className="container-x">
-      <div className="mb-16 grid gap-8 md:mb-24 md:grid-cols-12">
-        <h2 className="display text-[clamp(2.6rem,7vw,7.5rem)] md:col-span-8">{feed.title}</h2>
-        <p className="aside max-w-xs text-[1.1rem] text-muted md:col-span-3 md:col-start-10 md:self-end">{feed.aside}</p>
-      </div>
+      <SectionHead n="02" word="feed" fit={2.01} note="social media" />
+      <Reveal className="sh-lead">
+        <p className="sh-stmt lowercase">{feed.title}</p>
+        <p className="mad-sub">{feed.aside}</p>
+      </Reveal>
       {/* Celular: linhas justificadas (todos os posts da linha com a mesma altura), sem buracos. Desktop: grade em linhas, 4 colunas. */}
       <SocialMosaic
         className="md:hidden"

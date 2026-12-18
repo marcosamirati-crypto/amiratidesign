@@ -1,5 +1,5 @@
 /* ═════════ MAD · site a partir do KV "mad for people" ═════════
-   Estética: cinza de estúdio, preto e branco, Helvetica em minúsculas, a janela/quadrado do logo.
+   Estética: tela branca, preto e branco, Helvetica em minúsculas, a janela/quadrado do logo.
    Movimento: cenas presas ao rolar (Scrub → --p de 0 a 1), entradas curtas e precisas, nada "fofinho". */
 
 .sec-dark {
@@ -37,11 +37,6 @@
   }
 }
 /* curva de saída usada nas cenas: q = p "acelerado" */
-.kv-hero,
-.kv-portrait,
-.kv-manifesto {
-  --q: calc(var(--p) * var(--p));
-}
 
 /* ───────── Barra de navegação (fina, translúcida) ───────── */
 .gnav {
@@ -49,7 +44,7 @@
   inset: 0 0 auto 0;
   z-index: 50;
   height: 3rem;
-  background: rgb(236 236 234 / 0.72);
+  background: rgb(255 255 255 / 0.78);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid rgb(0 0 0 / 0.06);
@@ -116,205 +111,6 @@ html[data-nav="dark"] .gnav-cta {
   }
 }
 
-/* ───────── Capa (KV 1) ───────── */
-.kv-hero .scrub-pin {
-  background: radial-gradient(120% 90% at 55% 45%, #dcdcda 0%, #cbcbc9 45%, #b4b4b2 100%);
-}
-.kv-stage {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  scale: calc(1 - var(--q) * 0.08);
-}
-.kv-poster {
-  position: relative;
-  width: min(100vw, 92svh);
-  height: 100%;
-  container-type: inline-size;
-  color: #fff;
-}
-.kv-word {
-  position: absolute;
-  left: 4cqw;
-  font-size: 35cqw;
-  font-weight: 500;
-  line-height: 0.74;
-  letter-spacing: -0.065em;
-  white-space: nowrap;
-  overflow: hidden;
-  padding: 0.04em 0.06em 0.16em 0;
-  text-shadow: 0 0.02em 0.08em rgb(0 0 0 / 0.06);
-}
-.kv-word > span {
-  display: block;
-  animation: kv-rise 1.05s var(--ease-out) both;
-}
-.kv-mad {
-  top: calc(3.5% + 3rem);
-  translate: 0 calc(var(--q) * -18svh);
-}
-.kv-mad > span {
-  animation-delay: 0.1s;
-}
-.kv-for {
-  top: 33%;
-  translate: calc(var(--q) * -6cqw) 0;
-}
-.kv-for > span {
-  animation-delay: 0.2s;
-}
-.kv-people {
-  top: 63%;
-  left: 2cqw;
-  translate: 0 calc(var(--q) * 14svh);
-}
-.kv-people > span {
-  animation-delay: 0.3s;
-}
-@keyframes kv-rise {
-  from {
-    transform: translateY(100%);
-  }
-  to {
-    transform: none;
-  }
-}
-
-.kv-cap {
-  position: absolute;
-  left: 16.5cqw;
-  right: 16.5cqw;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  color: #0b0b0b;
-  font-size: max(0.68rem, 1.75cqw);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  animation: kv-fadein 0.8s ease 0.9s both;
-  opacity: calc(1 - var(--p) * 2.2);
-}
-.kv-cap-l {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
-}
-.kv-cap-logo {
-  width: 6.4cqw;
-  min-width: 2.2rem;
-}
-.kv-cap-1 {
-  top: calc(3.5% + 3rem + 17cqw);
-}
-.kv-cap-2 {
-  top: calc(63% + 28cqw);
-}
-@keyframes kv-fadein {
-  from {
-    opacity: 0;
-  }
-}
-
-.kv-hand {
-  position: absolute;
-  z-index: 3;
-  left: -57.3cqw;
-  top: calc(33% + 12cqw);
-  width: 125.3cqw;
-  max-width: none;
-  height: auto;
-  pointer-events: none;
-  user-select: none;
-  transform-origin: 45% 60%;
-  filter: drop-shadow(1.4cqw 2.4cqw 2.2cqw rgb(0 0 0 / 0.22));
-  animation: kv-hand-in 1.3s var(--ease-out) 0.35s both;
-  translate: calc(var(--q) * 9cqw) calc(var(--q) * -4cqw);
-  rotate: calc(var(--q) * -4deg);
-}
-@keyframes kv-hand-in {
-  from {
-    transform: translateX(-35%) rotate(5deg);
-    opacity: 0;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
-.kv-logo {
-  position: absolute;
-  left: 5.5cqw;
-  bottom: 4.5%;
-  width: max(4.5rem, 16cqw);
-  color: #0b0b0b;
-  animation: kv-fadein 0.8s ease 1s both;
-  opacity: calc(1 - var(--p) * 2.5);
-}
-.kv-scroll {
-  position: absolute;
-  right: clamp(1.25rem, 3vw, 2.5rem);
-  bottom: 4.5%;
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: #0b0b0b;
-  font-size: 0.78rem;
-  animation: kv-fadein 0.8s ease 1.4s both;
-  opacity: calc(1 - var(--p) * 4);
-}
-.kv-fade {
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  background: #0b0b0b;
-  pointer-events: none;
-  opacity: clamp(0, calc((var(--p) - 0.62) * 3), 1);
-}
-/* grão de filme por cima das cenas de foto */
-.kv-hero .scrub-pin::after,
-.kv-portrait .scrub-pin::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  opacity: 0.16;
-  mix-blend-mode: overlay;
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-/* tela larga e baixa: o pôster ocupa o meio; as palavras crescem menos */
-@media (min-aspect-ratio: 4 / 3) {
-  .kv-poster {
-    width: min(100vw, 86svh);
-  }
-  /* o logo grande sai do pôster e vai para o canto direito da tela; "role" vai para o centro */
-  .kv-logo {
-    left: auto;
-    right: calc((100cqw - 100vw) / 2 + clamp(1.25rem, 3vw, 2.5rem));
-    width: 7rem;
-  }
-  .kv-scroll {
-    right: 50%;
-    translate: 50% 0;
-  }
-  .kv-cap-2 {
-    top: calc(63% + 25cqw);
-  }
-}
-@media (max-aspect-ratio: 4 / 3) {
-  /* celular/tablet em pé: o logo grande vai para a direita (o botão do WhatsApp fica à esquerda) */
-  .kv-logo {
-    left: auto;
-    right: 5.5cqw;
-  }
-  .kv-scroll {
-    display: none;
-  }
-}
-
 /* ───────── Manifesto: palavras acendem ao rolar ───────── */
 .kv-manifesto {
   background: #0b0b0b;
@@ -330,134 +126,26 @@ html[data-nav="dark"] .gnav-cta {
   color: #8f8f8c;
 }
 .kv-words {
-  max-width: 62rem;
-  font-size: clamp(1.9rem, 4.6vw, 4.6rem);
+  font-size: clamp(1.85rem, 7.4vw, 8.5rem);
   font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.045em;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
 }
-.kv-words > span {
+.kv-line {
+  display: block;
+}
+.kv-w {
   opacity: clamp(0.13, calc(var(--p) * var(--n) * 1.25 - var(--i)), 1);
   transition: opacity 0.15s linear;
 }
-.kv-words > .kv-strong {
+.kv-line:nth-child(2) .kv-w {
+  font-weight: 300;
+}
+.kv-strong {
   background: #f4f4f2;
   color: #0b0b0b;
-  padding: 0 0.12em;
-  margin-right: 0.12em;
-}
-
-/* ───────── Retrato (KV 2) ───────── */
-.kv-portrait .scrub-pin {
-  background: radial-gradient(110% 80% at 50% 40%, #bdbdbb 0%, #9a9a98 60%, #7d7d7b 100%);
-}
-.kvp-stage {
-  position: absolute;
-  inset: 0;
-}
-.kv-portrait {
-  /* a composição do KV se forma até 60% da cena e fica parada no resto */
-  --r: min(1, calc(var(--p) / 0.6));
-}
-.kvp-frame {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: min(100vw, 64svh);
-  aspect-ratio: 1400 / 1653;
-  translate: -50% calc((1 - var(--r)) * 14%);
-  container-type: inline-size;
-}
-.kvp-card {
-  position: absolute;
-  z-index: 0;
-  left: 26.75%;
-  width: 59.6%;
-  top: -16.5%;
-  height: 63.5%;
-  background: #ececea;
-  translate: 0 calc((1 - var(--r)) * 40%);
-  opacity: clamp(0, calc(var(--r) * 3), 1);
-  box-shadow: 0 2cqw 6cqw rgb(0 0 0 / 0.12);
-}
-.kvp-logo {
-  position: absolute;
-  left: 7.5%;
-  top: 5.3%;
-  width: 38%;
-  color: #0b0b0b;
-}
-.kvp-t {
-  position: absolute;
-  font-size: max(0.6rem, 1.6cqw);
-  color: #0b0b0b;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-.kvp-tr {
-  right: 10.3%;
-  top: 8%;
-}
-/* legendas de baixo: por cima do rosto, como no KV; andam junto com o cartão */
-.kvp-bl,
-.kvp-br {
-  z-index: 2;
-  top: 42.5%;
-  translate: 0 calc((1 - var(--r)) * 25.4cqw);
-  opacity: clamp(0, calc((var(--r) - 0.6) * 4), 1);
-}
-.kvp-bl {
-  left: 35.45%;
-}
-.kvp-br {
-  right: 19.8%;
-}
-.kvp-person {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  user-select: none;
-  /* a foto termina nos ombros: as laterais somem suavemente */
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
-}
-@media (max-width: 640px) {
-  .kvp-person {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-}
-.kvp-side {
-  position: absolute;
-  top: 50%;
-  z-index: 3;
-  color: #0b0b0b;
-  font-size: clamp(2rem, 4.6vw, 5.2rem);
-  font-weight: 700;
-  line-height: 0.88;
-  letter-spacing: -0.05em;
-  opacity: clamp(0, calc((var(--r) - 0.4) * 2.5), 1);
-}
-.kvp-side-l {
-  left: clamp(1.25rem, 3vw, 3rem);
-  translate: calc((1 - var(--r)) * -6vw) -50%;
-}
-.kvp-side-r {
-  right: clamp(1.25rem, 3vw, 3rem);
-  text-align: right;
-  translate: calc((1 - var(--r)) * 6vw) -50%;
-}
-@media (max-width: 900px) {
-  .kvp-side {
-    top: 4.5rem;
-    font-size: clamp(1.6rem, 8vw, 3rem);
-  }
-  .kvp-side-l,
-  .kvp-side-r {
-    translate: none;
-  }
+  padding: 0 0.1em 0.06em;
+  margin-right: 0.1em;
 }
 
 /* ───────── Títulos de seção estilo Apple ───────── */
@@ -496,23 +184,344 @@ html[data-nav="dark"] .gnav-cta {
   }
 }
 
+/* ───────── Capa: a versão do Marcos (logo gigante) ─────────
+   Deitado (computador, iPad deitado): logo na largura toda + rodapé de legendas.
+   Em pé (celular, iPad em pé): legendas no topo, logo largo, "mad / for people" em regular. */
+.mh {
+  --mx: clamp(18px, 2.8vw, 40px);
+  position: relative;
+  height: 100svh;
+  min-height: 30rem;
+  background: #fff;
+  color: #0b0b0b;
+  overflow: hidden;
+}
+.mh-logo {
+  position: absolute;
+  left: var(--mx);
+  top: 72px;
+  width: min(calc(100% - 2 * var(--mx)), calc((100svh - 72px - 86px) * 960 / 518));
+  aspect-ratio: 960 / 518;
+  background: currentColor;
+  -webkit-mask: url(/mad/mad-logo-xl.png) center / contain no-repeat;
+  mask: url(/mad/mad-logo-xl.png) center / contain no-repeat;
+  animation: mh-cut 0.45s steps(1) both;
+}
+.mh-cap {
+  position: absolute;
+  left: var(--mx);
+  right: var(--mx);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: clamp(11px, 1vw, 14px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  animation: mh-cut 0.3s steps(1) 0.55s both;
+}
+.mh-r {
+  text-align: right;
+}
+.mh-top,
+.mh-tx {
+  display: none;
+}
+.mh-foot {
+  bottom: 28px;
+}
+@keyframes mh-cut {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (orientation: portrait) {
+  .mh-top {
+    display: flex;
+    top: 76px;
+  }
+  .mh-logo {
+    width: auto;
+    right: var(--mx);
+    top: calc(76px + 84px * var(--s, 1));
+  }
+  .mh-tx {
+    display: block;
+    position: absolute;
+    left: var(--mx);
+    top: 70.5%;
+    font-size: min(14.4vw, 11svh);
+    font-weight: 400;
+    line-height: 0.86;
+    letter-spacing: -0.01em;
+    animation: mh-cut 0.3s steps(1) 0.3s both;
+  }
+  .mh-cap {
+    font-size: clamp(11px, 2.4vw, 17px);
+  }
+}
+@media (orientation: portrait) and (min-width: 700px) {
+  /* iPad em pé: mesma composição do celular, com respiro proporcional */
+  .mh {
+    --s: 1.6;
+  }
+}
+
+/* ───────── Aberturas de seção: palavra gigante ───────── */
+.sh {
+  padding-top: clamp(5rem, 12vw, 10rem);
+  container-type: inline-size;
+}
+.sh-caps {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid currentColor;
+  font-size: clamp(11px, 1vw, 14px);
+  letter-spacing: -0.01em;
+  text-transform: lowercase;
+}
+.sh-caps .sh-note {
+  text-align: right;
+  color: var(--muted);
+}
+.sh-word {
+  /* a palavra preenche a largura da coluna: --fit é a largura dela em "em" */
+  font-size: min(calc(100cqw / var(--fit)), 46svh);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  text-transform: lowercase;
+  margin: 0.06em 0 0 -0.04em;
+  padding-bottom: 0.08em;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.sh-word > span {
+  display: block;
+}
+.sh-lead {
+  display: grid;
+  gap: 1.5rem;
+  margin: clamp(2.5rem, 6vw, 5rem) 0 clamp(3.5rem, 8vw, 7rem);
+}
+@media (min-width: 768px) {
+  .sh-lead {
+    grid-template-columns: 8fr 3fr;
+    gap: 4rem;
+    align-items: end;
+  }
+}
+.sh-stmt {
+  font-size: clamp(2rem, 4.6vw, 4.6rem);
+  font-weight: 300;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+.sh-stmt b {
+  font-weight: 700;
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sobre: nome grande, regular + bold */
+.ab-big {
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+  font-size: clamp(2.4rem, 8.2vw, 9.5rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+}
+.ab-l {
+  font-weight: 300;
+}
+
+/* ───────── Cena tipográfica: maluco por pessoas / mad for people ───────── */
+.tb {
+  --e: min(1, calc(var(--p) / 0.7));
+  background: #fff;
+  color: #0b0b0b;
+}
+.tb-in {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 4.5rem;
+  padding-bottom: 1.75rem;
+}
+.tb-cap {
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(11px, 1vw, 14px);
+}
+.tb-lines {
+  container-type: inline-size;
+  font-size: min(15.5cqw, 19svh);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+}
+.tb-l {
+  display: block;
+  white-space: nowrap;
+  will-change: transform;
+}
+.tb-l i {
+  font-style: normal;
+  font-weight: 300;
+}
+.tb-1 {
+  translate: calc((1 - var(--e)) * -60%) 0;
+}
+.tb-2 {
+  padding-left: 14cqw;
+  translate: calc((1 - var(--e)) * 45%) 0;
+}
+.tb-3 {
+  padding-left: 30cqw;
+  translate: calc((1 - var(--e)) * -80%) 0;
+}
+.tb-4 {
+  padding-left: 6cqw;
+  translate: calc((1 - var(--e)) * 55%) 0;
+}
+@media (orientation: portrait) {
+  .tb-lines {
+    font-size: 19.5cqw;
+  }
+  .tb-2 {
+    padding-left: 8cqw;
+  }
+  .tb-3 {
+    padding-left: 20cqw;
+  }
+  .tb-4 {
+    padding-left: 0;
+  }
+}
+
+/* ───────── Menu (telas estreitas) ───────── */
+.gnav-menu {
+  display: none;
+}
+@media (max-width: 760px) {
+  .gnav-links {
+    display: none;
+  }
+  .gnav-menu {
+    display: block;
+  }
+  .gnav-menu summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .gnav-menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .gnav-menu[open] summary {
+    position: relative;
+    z-index: 2;
+  }
+  .gnav-menu[open] summary::after {
+    content: " ×";
+  }
+  .gnav-sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 5rem clamp(18px, 4vw, 40px) 2rem;
+    background: #fff;
+    color: #0b0b0b;
+  }
+  .gnav-sheet a {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: clamp(3rem, 15vw, 6rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.06em;
+  }
+  .gnav-sheet small {
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    padding-top: 0.6em;
+  }
+  .gnav-sheet .gnav-sheet-cta {
+    margin-top: 2rem;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    border-top: 1px solid currentColor;
+    padding-top: 1rem;
+  }
+}
+
+/* ───────── Entradas por rolagem (só onde o navegador tem animation-timeline) ───────── */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sh-word > span {
+      animation: sh-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes sh-rise {
+      from {
+        transform: translateY(70%);
+      }
+      to {
+        transform: none;
+      }
+    }
+    .ab-big {
+      animation: ab-track linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+    @keyframes ab-track {
+      from {
+        letter-spacing: 0.02em;
+        opacity: 0.2;
+      }
+      to {
+        letter-spacing: -0.06em;
+        opacity: 1;
+      }
+    }
+  }
+}
+
 /* ───────── Movimento reduzido: estado final, sem cenas ───────── */
 @media (prefers-reduced-motion: reduce) {
   .scrub[data-live] {
     --p: 1;
   }
-  .kv-hero.scrub[data-live],
-  .kv-hero.scrub {
-    --p: 0;
-  }
-  .kv-word > span,
-  .kv-hand,
-  .kv-cap,
-  .kv-logo,
-  .kv-scroll {
-    animation: none;
-  }
-  .kv-words > span {
+  .kv-w {
     opacity: 1;
   }
+  .mh-logo,
+  .mh-cap,
+  .mh-tx {
+    animation: none;
+  }
+}
+
+/* o botão do WhatsApp fica escondido sobre a capa (não cobre o "[mad]") */
+.wa-fab[data-hidden] {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(0.5rem);
+}
+.wa-fab {
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
 }

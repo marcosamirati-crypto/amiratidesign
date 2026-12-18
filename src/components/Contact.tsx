@@ -1,17 +1,20 @@
 import ContactForm from "./ContactForm";
 import Reveal from "./Reveal";
+import SectionHead from "./mad/SectionHead";
 import { site } from "@/content/site";
 
 /** Seção de contato reutilizável (home + páginas de projeto). */
 export default function Contact() {
   return (
-    <section id="contato" data-nav-dark className="sec-dark scroll-mt-12 py-24 md:py-40">
-      <div className="container-x grid gap-16 md:grid-cols-2">
+    <section id="contato" data-nav-dark className="sec-dark scroll-mt-12 pb-24 md:pb-40">
+      <div className="container-x">
+        <SectionHead n="05" word="contato" fit={3.38} note="fortaleza, ce · brasil" />
+      </div>
+      <div className="container-x mt-10 grid gap-16 md:mt-16 md:grid-cols-2">
         <Reveal>
-          <p className="lc mb-6 text-sm text-muted">/ Contato</p>
-          <h2 className="display text-5xl md:text-7xl">
-            Vamos fazer sua marca ser lembrada?
-          </h2>
+          <p className="sh-stmt">
+            vamos fazer sua marca <b>ser lembrada?</b>
+          </p>
           <a
             href={site.whatsapp}
             target="_blank"

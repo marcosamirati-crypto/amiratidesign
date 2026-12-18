@@ -1,17 +1,27 @@
 import Reveal from "./Reveal";
+import SectionHead from "./mad/SectionHead";
 import { about } from "@/content/site";
 
-/** Texto do "sobre", logo depois da cena do retrato (o retrato do KV substitui a foto antiga). */
+/** Sobre: abertura 04, o nome em tamanho grande (regular + bold) e o texto em coluna. */
 export default function About() {
   return (
-    <section id="sobre-texto" className="scroll-mt-12 py-24 md:py-40">
+    <section id="sobre" className="scroll-mt-12 pb-24 md:pb-40">
       <div className="container-x">
-        <Reveal><p className="lc mb-8 text-sm text-muted">/ Sobre</p></Reveal>
-        <div className="grid items-start gap-12 md:grid-cols-12 md:gap-16">
-          <Reveal className="md:col-span-6">
-            <h2 className="display text-4xl md:text-6xl">{about.title}</h2>
+        <SectionHead n="04" word="sobre" fit={2.53} note="brand designer · art director" />
+        <Reveal>
+          <p className="ab-big">
+            <span className="ab-l">sou</span> amirati,
+            <br />
+            <span className="ab-l">brand designer e</span>
+            <br />
+            art director <span className="ab-l">de</span> fortaleza.
+          </p>
+        </Reveal>
+        <div className="mt-16 grid items-start gap-12 md:mt-24 md:grid-cols-12 md:gap-16">
+          <Reveal className="md:col-span-3">
+            <p className="lc text-sm text-muted">/ quem sou</p>
           </Reveal>
-          <Reveal className="md:col-span-6" delay={60}>
+          <Reveal className="md:col-span-8 md:col-start-5" delay={60}>
             <div className="max-w-2xl space-y-5 text-lg text-muted md:text-xl">
               {about.text.map((t) => <p key={t}>{t}</p>)}
             </div>

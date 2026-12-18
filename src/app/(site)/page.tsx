@@ -1,9 +1,10 @@
 import Contact from "@/components/Contact";
 import Experience from "@/components/Experience";
 import About from "@/components/About";
-import KvHero from "@/components/kv/KvHero";
-import KvPortrait from "@/components/kv/KvPortrait";
 import Manifesto from "@/components/kv/Manifesto";
+import MadHero from "@/components/mad/MadHero";
+import SectionHead from "@/components/mad/SectionHead";
+import TypeBand from "@/components/mad/TypeBand";
 import PhotoShowcase from "@/components/PhotoShowcase";
 import ProjectCard from "@/components/ProjectCard";
 import Reveal from "@/components/Reveal";
@@ -13,10 +14,9 @@ import { getPublishedProjects } from "@/lib/data";
 
 export const revalidate = 60;
 
-const label = "lc mb-8 text-sm text-muted";
-
 /**
- * Três âncoras: TRABALHOS (identidades em duas colunas, posts e fotografia), SOBRE (quem sou, experiência,
+ * Capa (logo gigante), manifesto curto e cinco aberturas tipográficas: 01 trabalhos, 02 feed, 03 fotos,
+ * 04 sobre e 05 contato. Três âncoras: TRABALHOS (identidades em duas colunas, posts e fotografia), SOBRE (quem sou, experiência,
  * serviços, entregáveis e processo) e CONTATO.
  */
 export default async function Home() {
@@ -27,16 +27,18 @@ export default async function Home() {
 
   return (
     <>
-      <KvHero />
+      <MadHero />
       <Manifesto />
 
       {/* TRABALHOS */}
-      <section id="trabalhos" className="scroll-mt-20 py-24 md:py-40">
+      <section id="trabalhos" className="scroll-mt-12 pb-24 md:pb-40">
         <div className="container-x">
-          <Reveal>
-            <p className={label}>/ Trabalhos</p>
-            <h2 className="mad-head mb-6">identidades que<br />falam com gente.</h2>
-            <p className="mad-sub mb-16 max-w-xl md:mb-24">Sistemas de marca feitos pra quem olha, quem usa e quem sente.</p>
+          <SectionHead n="01" word="trabalhos" fit={4.14} note="identidade visual" />
+          <Reveal className="sh-lead">
+            <p className="sh-stmt">
+              identidades que <b>falam com gente.</b>
+            </p>
+            <p className="mad-sub">Sistemas de marca feitos pra quem olha, quem usa e quem sente.</p>
           </Reveal>
           {projects.length === 0 ? (
             <p className="text-muted">Em breve, novos projetos por aqui.</p>
@@ -54,8 +56,9 @@ export default async function Home() {
       <SocialShowcase projects={socialProjects} />
       <PhotoShowcase projects={photoProjects} />
 
+      <TypeBand />
+
       {/* SOBRE */}
-      <KvPortrait />
       <About />
       <Experience />
       <SobreMais />

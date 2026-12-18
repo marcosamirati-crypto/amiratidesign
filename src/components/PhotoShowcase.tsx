@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Reveal from "./Reveal";
+import SectionHead from "./mad/SectionHead";
 import { fotografia } from "@/content/site";
 import { fotos } from "@/content/fotografia";
 import type { Project } from "@/lib/types";
@@ -17,17 +18,18 @@ export default function PhotoShowcase({ projects }: { projects: Project[] }) {
   );
 
   return (
-    <section className="border-t border-line py-24 md:py-40">
+    <section id="fotos" className="scroll-mt-12 pb-24 md:pb-40">
       <div className="container-x">
-        <div className="mb-16 grid gap-8 md:mb-24 md:grid-cols-12">
-          <h2 className="display text-[clamp(2.6rem,7vw,7.5rem)] md:col-span-8">{fotografia.title}</h2>
-          <div className="grid gap-6 md:col-span-3 md:col-start-10 md:self-end">
-            <p className="aside max-w-xs text-[1.1rem] text-muted">{fotografia.aside}</p>
+        <SectionHead n="03" word="fotos" fit={2.27} note="fotografia em p&b" />
+        <Reveal className="sh-lead">
+          <p className="sh-stmt lowercase">{fotografia.title}</p>
+          <div className="grid gap-6">
+            <p className="mad-sub">{fotografia.aside}</p>
             <Link href="/fotografia" className="btn lc inline-flex w-fit items-center gap-2 border-b border-fg pb-1 text-[1.05rem] font-medium">
-              Ver o portfólio de fotografia <span aria-hidden>→</span>
+              Ver todas as fotos <span aria-hidden>→</span>
             </Link>
           </div>
-        </div>
+        </Reveal>
 
         {photos.length > 0 ? (
           <div className="grid grid-cols-1 items-start gap-3 sm:grid-cols-2 md:gap-5 lg:grid-cols-3">

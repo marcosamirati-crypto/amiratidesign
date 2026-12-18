@@ -10,7 +10,7 @@ function List({ label, items, cols }: { label: string; items: Item[]; cols?: str
       <ul className={`grid gap-x-10 gap-y-8 ${cols ?? ""}`}>
         {items.map((j, i) => (
           <Reveal as="li" key={j.place + j.period} delay={(i % 3) * 50}>
-            <p className="text-lg text-muted md:text-xl">{j.period}</p>
+            <p className="tnum text-lg text-muted md:text-xl">{j.period}</p>
             <p className="mt-1 text-xl font-semibold lowercase leading-tight tracking-tight md:text-2xl">{j.place}</p>
             {j.role && <p className="mt-1 text-sm lowercase tracking-tight md:text-base">{j.role}</p>}
           </Reveal>
@@ -26,7 +26,7 @@ export default function Experience() {
       <div className="container-x">
         <Reveal>
           <p className="lc mb-8 text-sm text-muted">/ Experiência</p>
-          <h2 className="display max-w-3xl text-4xl text-accent-ink md:text-7xl">{experience.title}</h2>
+          <h2 className="sh-stmt max-w-5xl lowercase">{experience.title}</h2>
         </Reveal>
         <div className="mt-20 grid gap-16 lg:grid-cols-[2fr_1fr] lg:gap-24">
           <List label="Experiência" items={experience.jobs} cols="sm:grid-cols-2" />
